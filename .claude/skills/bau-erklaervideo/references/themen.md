@@ -523,8 +523,9 @@ Unglücksgeschichten von dort übernehmen, nur Wissens-Themen.
 
 ## Reserviert (in Arbeit)
 
-| Thema | Format | Datum | Chat |
-| ----- | ------ | ----- | ---- |
+| Thema       | Format | Datum      | Chat                     |
+| ----------- | ------ | ---------- | ------------------------ |
+| Zaubertafel | A      | 2026-11-28 | TikTok #100: Zaubertafel |
 
 ## Verwendet
 
