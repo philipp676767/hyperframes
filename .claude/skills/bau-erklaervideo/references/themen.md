@@ -523,9 +523,9 @@ Unglücksgeschichten von dort übernehmen, nur Wissens-Themen.
 
 ## Reserviert (in Arbeit)
 
-| Thema       | Format | Datum      | Chat                     |
-| ----------- | ------ | ---------- | ------------------------ |
-| Zaubertafel | A      | 2026-11-28 | TikTok #100: Zaubertafel |
+| Thema                      | Format | Datum      | Chat                       |
+| -------------------------- | ------ | ---------- | -------------------------- |
+| Waschmaschine (Schleudern) | A      | 2026-11-29 | TikTok #100: Waschmaschine |
 
 ## Verwendet
 
