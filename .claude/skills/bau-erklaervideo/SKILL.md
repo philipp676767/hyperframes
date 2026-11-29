@@ -484,7 +484,7 @@ bash scripts/make-cover.sh <seconds> "Er <em>klaut</em> Wärme!?"   # -> renders
 
 Look at it before sending: title readable on a phone thumbnail, the
 title and subject inside the middle 3:4 (TikTok crops the profile grid
-to y ≈ 240–1680), subject not hidden by the title. Send
+to y ≈ 240–1680), subject not hidden by the title (if it is, move the title down: `COVER_TOP=1150px bash scripts/make-cover.sh …`, default 300px, #101). Send
 `renders/<slug>-cover.png` with the video and tell the user to pick it
 as the Titelbild when posting. Commit it (`tiktok/**/*.png` is LFS;
 `renders/` is git-ignored, so copy it to `tiktok/<slug>/cover.png`).

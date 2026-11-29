@@ -26,13 +26,14 @@ style = """<style>
       #captions, #hook-title, #cmt, #cta, #fact, #labels, #hud { display: none !important; }
       #cover-shade { position: absolute; left: 0; right: 0; top: 0; height: 900px;
         background: linear-gradient(rgba(20, 12, 30, 0.45), rgba(20, 12, 30, 0)); }
-      #cover-title { position: absolute; left: 60px; right: 60px; top: 300px;
+      #cover-title { position: absolute; left: 60px; right: 60px; top: TOPPX;
         text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800;
         font-size: 132px; line-height: 1.04; color: #fff; transform: rotate(-2deg);
         -webkit-text-stroke: 14px rgba(20, 12, 30, 0.75); paint-order: stroke fill;
         text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
       #cover-title em { font-style: normal; color: #ffd23f; }
     </style>"""
+style = style.replace("TOPPX", __import__("os").environ.get("COVER_TOP", "300px"))
 html = html.replace("</head>", f"  <script>window.HF_COVER_T = {at};</script>\n    {style}\n  </head>", 1)
 html = html.replace(
     '<div id="captions"></div>',
