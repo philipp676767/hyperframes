@@ -523,9 +523,10 @@ Unglücksgeschichten von dort übernehmen, nur Wissens-Themen.
 
 ## Reserviert (in Arbeit)
 
-| Thema                      | Format | Datum      | Chat                       |
-| -------------------------- | ------ | ---------- | -------------------------- |
-| Waschmaschine (Schleudern) | A      | 2026-11-29 | TikTok #100: Waschmaschine |
+| Thema                           | Format | Datum      | Chat                               |
+| ------------------------------- | ------ | ---------- | ---------------------------------- |
+| Waschmaschine (Schleudern)      | A      | 2026-11-29 | TikTok #100: Waschmaschine         |
+| Pilot aus dem Cockpit (BA 5390) | G      | 2026-11-29 | TikTok #101: Pilot aus dem Cockpit |
 
 ## Verwendet
 
