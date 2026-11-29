@@ -1,0 +1,319 @@
+[
+  {
+    "s": "schleudern",
+    "at": 0,
+    "why": "beats.js",
+    "dur": 3,
+    "db": -14
+  },
+  {
+    "s": "hit",
+    "at": 0.05,
+    "why": "hook title"
+  },
+  {
+    "s": "punch",
+    "at": 0.637,
+    "why": "highlight"
+  },
+  {
+    "s": "hit",
+    "at": 0.75,
+    "why": "highlight shake"
+  },
+  {
+    "s": "rumpel",
+    "at": 0.75,
+    "why": "beats.js",
+    "db": -8
+  },
+  {
+    "s": "whoosh",
+    "at": 1.259,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 1.359,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "blip",
+    "at": 1.729,
+    "why": "label Betonklotz"
+  },
+  {
+    "s": "whoosh",
+    "at": 2.88,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 4.009,
+    "why": "cut"
+  },
+  {
+    "s": "rumpel",
+    "at": 4.479,
+    "why": "beats.js",
+    "db": -10
+  },
+  {
+    "s": "whoosh",
+    "at": 5.632,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 7.161,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 7.381,
+    "why": "highlight"
+  },
+  {
+    "s": "schleudern",
+    "at": 7.381,
+    "why": "beats.js",
+    "dur": 5.885,
+    "db": -16
+  },
+  {
+    "s": "blip",
+    "at": 8.31,
+    "why": "label Trommel"
+  },
+  {
+    "s": "whoosh",
+    "at": 8.948,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 9.469,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 9.689,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 10.249,
+    "why": "cut"
+  },
+  {
+    "s": "slowmo",
+    "at": 10.469,
+    "why": "highlight slowmo"
+  },
+  {
+    "s": "rauschen",
+    "at": 10.469,
+    "why": "beats.js",
+    "dur": 1.6,
+    "db": -16
+  },
+  {
+    "s": "whoosh",
+    "at": 13.046,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 15.19,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 18.426,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 19.973,
+    "why": "cut"
+  },
+  {
+    "s": "schleudern",
+    "at": 20.193,
+    "why": "beats.js",
+    "dur": 3.9269999999999996,
+    "db": -15
+  },
+  {
+    "s": "whoosh",
+    "at": 23.462,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 23.682,
+    "why": "highlight"
+  },
+  {
+    "s": "hit",
+    "at": 23.682,
+    "why": "highlight shake"
+  },
+  {
+    "s": "blip",
+    "at": 23.732,
+    "why": "label Unwucht"
+  },
+  {
+    "s": "whoosh",
+    "at": 27.258,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 27.478,
+    "why": "highlight"
+  },
+  {
+    "s": "hit",
+    "at": 27.478,
+    "why": "highlight flash"
+  },
+  {
+    "s": "slowmo",
+    "at": 27.478,
+    "why": "highlight slowmo"
+  },
+  {
+    "s": "rumpel",
+    "at": 27.628,
+    "why": "beats.js",
+    "db": -9
+  },
+  {
+    "s": "hit",
+    "at": 28.426,
+    "why": "highlight shake"
+  },
+  {
+    "s": "rumpel",
+    "at": 28.426,
+    "why": "beats.js",
+    "db": -10
+  },
+  {
+    "s": "rumpel",
+    "at": 29.116,
+    "why": "beats.js",
+    "db": -11
+  },
+  {
+    "s": "whoosh",
+    "at": 29.205,
+    "why": "cut"
+  },
+  {
+    "s": "wow",
+    "at": 29.425,
+    "why": "bonus fact"
+  },
+  {
+    "s": "whoosh",
+    "at": 31.215,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 32.784,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 33.004,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 34.413,
+    "why": "cut"
+  },
+  {
+    "s": "hit",
+    "at": 35.083,
+    "why": "highlight shake"
+  },
+  {
+    "s": "rumpel",
+    "at": 35.083,
+    "why": "beats.js",
+    "db": -6
+  },
+  {
+    "s": "whoosh",
+    "at": 35.34,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 35.56,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 37.749,
+    "why": "cut"
+  },
+  {
+    "s": "schleudern",
+    "at": 37.969,
+    "why": "beats.js",
+    "dur": 2.1700000000000017,
+    "db": -15
+  },
+  {
+    "s": "whoosh",
+    "at": 38.673,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 39.516,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 39.736,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 39.919,
+    "why": "cut"
+  },
+  {
+    "s": "pop",
+    "at": 40.139,
+    "why": "comment pill"
+  },
+  {
+    "s": "whoosh",
+    "at": 41.762,
+    "why": "cut"
+  },
+  {
+    "s": "pop",
+    "at": 43.221,
+    "why": "follow pill"
+  },
+  {
+    "s": "click",
+    "at": 44.001,
+    "why": "follow tap"
+  },
+  {
+    "s": "ding",
+    "at": 44.041,
+    "why": "gefolgt",
+    "db": -16
+  }
+]
