@@ -110,3 +110,4 @@ Umgebungen (insel, stadt, …).
 | 97  | Handy-Nacken                     | H      | `tiktok/handy-nacken`        | schlafzimmer-nacht-bett       | nacht, lampe + handylicht   | 45,0 s | 2026-11-26 |
 | 99  | Airbag gegen Gurt (Duell)        | D      | `tiktok/airbag-gurt`         | crashtest-halle-fallturm      | kunstlicht, hallenstrahler  | 45,0 s | 2026-11-26 |
 | 101 | Pilot aus dem Cockpit (BA 5390)  | G      | `tiktok/pilot-cockpit`       | suedengland-wolkendecke-jet   | sommermorgen, hohe sonne    | 45,0 s | 2026-11-29 |
+| 100 | Waschmaschine (Betonklotz)       | A      | `tiktok/waschmaschine`       | altbau-bad-koeln-morgen       | wintermorgen, sonnenstrahl  | 45,0 s | 2026-11-29 |

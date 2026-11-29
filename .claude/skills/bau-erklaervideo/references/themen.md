@@ -262,7 +262,7 @@ are always 10+ open topics per format.
 | ★ AirTag                                   | „Dein AirTag findet deinen Schlüssel ganz ohne GPS.“ (fremde iPhones als Helfer, Fakten prüfen)                                                                 | Signal springt von Handy zu Handy durch die Stadt                         | Handy         | –                    |
 | ★ Schallzahnbürste                         | „Deine Zahnbürste wackelt 30.000-mal pro Minute.“ (Fakten prüfen)                                                                                               | Borsten in Zeitlupe, Wasser schäumt zwischen den Zähnen                   | Körper        | –                    |
 | ★ Wasserkocher                             | „Dein Wasserkocher rauscht – kurz bevor er kocht, wird er still.“ (Fakten prüfen)                                                                               | Bläschen entstehen und platzen am Boden, dann sprudelt alles              | Küche         | –                    |
-| ★ Waschmaschine (Schleudern)               | „Deine Waschmaschine schleudert schneller als ein Automotor.“ (Fakten prüfen)                                                                                   | Trommel im Röntgen, Wasser fliegt durch die Löcher                        | Haushalt      | –                    |
+| ✓ Waschmaschine (#100)                     | „Deine Waschmaschine schleudert schneller als ein Automotor.“ (Fakten prüfen)                                                                                   | Trommel im Röntgen, Wasser fliegt durch die Löcher                        | Haushalt      | –                    |
 | ★ Supermarkt-Scanner                       | „Der Kassenscanner liest deine Milch in 0,1 Sekunden.“ (Fakten prüfen)                                                                                          | roter Laserfächer, Strichcode wird zu Zahlen                              | Alltag        | –                    |
 | ★ Nachtmodus der Handykamera               | „Dein Handy fotografiert im Dunkeln – mit 15 Fotos auf einmal.“ (Fakten prüfen)                                                                                 | viele dunkle Fotos stapeln sich zu einem hellen                           | Handy         | –                    |
 | ★ Thermoskanne                             | „Deine Thermoskanne hält Tee 24 Stunden heiß – ohne Strom.“ (Fakten prüfen)                                                                                     | Wärme prallt an der Vakuum-Lücke ab, Röntgen-Schnitt                      | Alltag        | Winter (kein Bonus)  |
@@ -523,9 +523,8 @@ Unglücksgeschichten von dort übernehmen, nur Wissens-Themen.
 
 ## Reserviert (in Arbeit)
 
-| Thema                      | Format | Datum      | Chat                       |
-| -------------------------- | ------ | ---------- | -------------------------- |
-| Waschmaschine (Schleudern) | A      | 2026-11-29 | TikTok #100: Waschmaschine |
+| Thema | Format | Datum | Chat |
+| ----- | ------ | ----- | ---- |
 
 ## Verwendet
 
