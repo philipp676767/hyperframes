@@ -1,0 +1,334 @@
+[
+  {
+    "s": "brumm",
+    "at": 0,
+    "why": "beats.js",
+    "dur": 9.56,
+    "db": -24
+  },
+  {
+    "s": "rauschen",
+    "at": 0,
+    "why": "beats.js",
+    "dur": 3.54,
+    "db": -22
+  },
+  {
+    "s": "hit",
+    "at": 0.02,
+    "why": "highlight shake"
+  },
+  {
+    "s": "hit",
+    "at": 0.05,
+    "why": "hook title"
+  },
+  {
+    "s": "whoosh",
+    "at": 0.08,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 0.3,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 1.32,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 2.34,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 3.32,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 4.92,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 6.88,
+    "why": "cut"
+  },
+  {
+    "s": "blip",
+    "at": 7.81,
+    "why": "label Kapitän"
+  },
+  {
+    "s": "klack",
+    "at": 8.42,
+    "why": "beats.js",
+    "db": -14
+  },
+  {
+    "s": "whoosh",
+    "at": 8.84,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 9.56,
+    "why": "highlight"
+  },
+  {
+    "s": "hit",
+    "at": 9.56,
+    "why": "highlight flash"
+  },
+  {
+    "s": "hit",
+    "at": 9.56,
+    "why": "highlight shake"
+  },
+  {
+    "s": "knall",
+    "at": 9.56,
+    "why": "beats.js",
+    "db": -6
+  },
+  {
+    "s": "rauschen",
+    "at": 9.66,
+    "why": "beats.js",
+    "dur": 26.36,
+    "db": -21
+  },
+  {
+    "s": "whoosh",
+    "at": 10,
+    "why": "cut"
+  },
+  {
+    "s": "slowmo",
+    "at": 10.22,
+    "why": "highlight slowmo"
+  },
+  {
+    "s": "blip",
+    "at": 10.42,
+    "why": "label Frontscheibe"
+  },
+  {
+    "s": "whoosh",
+    "at": 11.4,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 12.12,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "whoosh",
+    "at": 13.5,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 15.24,
+    "why": "cut"
+  },
+  {
+    "s": "blip",
+    "at": 15.63,
+    "why": "label Steward"
+  },
+  {
+    "s": "pop",
+    "at": 15.76,
+    "why": "beats.js",
+    "db": -12
+  },
+  {
+    "s": "punch",
+    "at": 16.4,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 16.78,
+    "why": "cut"
+  },
+  {
+    "s": "hit",
+    "at": 17,
+    "why": "highlight shake"
+  },
+  {
+    "s": "whoosh",
+    "at": 18.4,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 20.12,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 22,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 23.98,
+    "why": "cut"
+  },
+  {
+    "s": "blip",
+    "at": 25.45,
+    "why": "label Schrauben"
+  },
+  {
+    "s": "whoosh",
+    "at": 26.52,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 26.52,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 26.74,
+    "why": "highlight"
+  },
+  {
+    "s": "hit",
+    "at": 28.03,
+    "why": "highlight shake"
+  },
+  {
+    "s": "klack",
+    "at": 28.03,
+    "why": "beats.js",
+    "db": -10
+  },
+  {
+    "s": "whoosh",
+    "at": 28.16,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 29.08,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 30.3,
+    "why": "cut"
+  },
+  {
+    "s": "hit",
+    "at": 30.52,
+    "why": "highlight shake"
+  },
+  {
+    "s": "whoosh",
+    "at": 31.3,
+    "why": "cut"
+  },
+  {
+    "s": "punch",
+    "at": 32.58,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 32.92,
+    "why": "cut"
+  },
+  {
+    "s": "wow",
+    "at": 33.14,
+    "why": "bonus fact"
+  },
+  {
+    "s": "punch",
+    "at": 35.48,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 35.8,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 36.78,
+    "why": "cut"
+  },
+  {
+    "s": "hit",
+    "at": 37.75,
+    "why": "highlight shake"
+  },
+  {
+    "s": "reifen",
+    "at": 37.75,
+    "why": "beats.js",
+    "db": -10
+  },
+  {
+    "s": "whoosh",
+    "at": 38,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 39.06,
+    "why": "cut"
+  },
+  {
+    "s": "whoosh",
+    "at": 39.5,
+    "why": "highlight zoom"
+  },
+  {
+    "s": "punch",
+    "at": 39.72,
+    "why": "highlight"
+  },
+  {
+    "s": "whoosh",
+    "at": 40.54,
+    "why": "cut"
+  },
+  {
+    "s": "pop",
+    "at": 40.76,
+    "why": "comment pill"
+  },
+  {
+    "s": "whoosh",
+    "at": 42.06,
+    "why": "cut"
+  },
+  {
+    "s": "pop",
+    "at": 43.52,
+    "why": "follow pill"
+  },
+  {
+    "s": "click",
+    "at": 44.3,
+    "why": "follow tap"
+  },
+  {
+    "s": "ding",
+    "at": 44.34,
+    "why": "gefolgt",
+    "db": -16
+  }
+]
