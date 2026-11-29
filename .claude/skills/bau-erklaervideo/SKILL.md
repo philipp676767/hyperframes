@@ -700,6 +700,15 @@ git-ignored; mp3/png go through LFS via `.gitattributes`.
 
 ## Gotchas (all learned the hard way)
 
+- **Limited network** (#100 Waschmaschine, 2026-11-29): the environment
+  allows only package registries and a few hosts (elevenlabsusercontent.com
+  for the voice download, lfs.github.com for pushing mp3/png). Blocked:
+  the three.js/GSAP CDN — `new-video.sh` now vendors both into
+  `assets/vendor/` from npm (a pink snapshot = the libraries did not load);
+  Hugging Face's CDN for the Whisper model — then `node scripts/fake-words.mjs
+&& python3 -I scripts/snap-words.py .` instead of `align-words.py` (words
+  snapped onto the take's pauses, ±0.3 s). Older projects copied before this
+  still point at the CDN.
 - **Render detached — never as a background task** (user's rule,
   2026-10-26, #34 Akku): a `run_in_background` command is killed after
   2 hours, and a 60-s render took ~2 h (~4 s/frame on 4 cores; 45 s ≈ 1.5 h). #34 was
