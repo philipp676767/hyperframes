@@ -14,3 +14,5 @@ Format (abgeleitet aus den Referenz-TikToks „Lukas ist heute …“, eigene Fi
 | #   | Folge        | Teaser für nächste Folge |
 | --- | ------------ | ------------------------ |
 | 1   | Donald Trump | Haftbefehl               |
+
+**Ab Folge 2 nur Personengruppen / Typen** (keine Einzelpersonen), immer lustig und leicht übertrieben (User, 2026-12-03). Themenliste: `.claude/skills/ben-ist-heute/references/themen.md`. Der Teaser „Haftbefehl“ in #1 passt nicht mehr zur Regel.

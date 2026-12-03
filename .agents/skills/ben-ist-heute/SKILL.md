@@ -1,6 +1,6 @@
 ---
 name: ben-ist-heute
-description: 'Make the next episode of the German satire TikTok series "Ben ist heute …" (9:16, ~50 s): the cartoon character Ben becomes a public figure, a type of person or a job for one day ("Ben ist heute Donald Trump.") and lives a day of visual gags. Flat-vector 2D cartoon, role-roulette hook, clock chip + sticker + sentence caption per scene, mid-video follow card, teaser "Nächstes Mal ist Ben: X!" and follow end card. ElevenLabs voice Jan (eleven_v3), deadpan, pauses cut, x1.15; no music, synthesized sound effects. Use for "neue Ben-Folge", "Ben ist heute X", "nächste Folge von Ben", or a person/role named for Ben. NOT for the explainer series "Du hast gerade X gebaut" (bau-erklaervideo) or long YouTube videos (youtube-erklaervideo).'
+description: 'Make the next episode of the German satire TikTok series "Ben ist heute …" (9:16, ~50 s): the cartoon character Ben becomes a group / type of person for one day ("Ben ist heute Gym Bro.", Raucher, Gamer, Aral-Chiller …; never single real people since 2026-12-03) and lives a day of visual gags. Flat-vector 2D cartoon, role-roulette hook, clock chip + sticker + sentence caption per scene, mid-video follow card, teaser "Nächstes Mal ist Ben: X!" and follow end card. ElevenLabs voice Jan (eleven_v3), deadpan, pauses cut, x1.15; no music, synthesized sound effects. Use for "neue Ben-Folge", "Ben ist heute X", "nächste Folge von Ben", or a group/type named for Ben. NOT for the explainer series "Du hast gerade X gebaut" (bau-erklaervideo) or long YouTube videos (youtube-erklaervideo).'
 ---
 
 # Ben ist heute … (TikTok satire series)
@@ -25,11 +25,23 @@ Read `ben-ist-heute/SERIE.md` first (episode list, teasers, user feedback).
 | Sound FX | Synthesized, no samples: `scripts/sfx.py` (tick, whoosh per cut, pop per sticker, thud/boom on stamps, ding, coins, shutter, buzzer, hiss, wind, scribble …) — cue every visible action                                                                                  |
 | Labels   | "SATIRE" pill on the end card; the last line can wink ("Alles nur Satire")                                                                                                                                                                                               |
 
+## Topics: groups, not people (user, 2026-12-03)
+
+**Only groups / types of people** — lifestyle, hobby, job, scene, attitude
+(Gym Bro, Vaper, Arbeitszeitbetrüger, Aral-Chiller …). **No single real
+persons any more** (#1 Trump was the last). Always funny and a bit
+exaggerated: take the group's best-known cliché and turn it one notch further
+per scene, so members feel caught and tag the friend who is exactly like
+that. The list with gag ideas and status is `references/themen.md` — pick the
+best open one (or the user's), mark it there and in SERIE.md. No ethnic,
+national or religious groups, no illnesses or disabilities; political camps
+only with a wink at habits, left and right equally hard.
+
 ## Content rules (satire, not hate)
 
 The user wants edgy, controversial topics because they travel — take them.
-Aim the joke at the **public persona and politics** (habits, quotes, famous
-moments, contradictions). Never:
+Aim the joke at **habits and clichés of the group** (or, for old episodes,
+a public persona). Never:
 
 - jokes about a real person's death, an attack or violence done to them (e.g. Charlie Kirk: debates/"Prove me wrong" yes, the assassination never);
 - jokes at a whole ethnic or religious group, antisemitic / racist stereotypes (e.g. Netanyahu: elections, trials, coalition, speeches yes; Jews, money, "control" tropes never);
@@ -54,9 +66,9 @@ scene, German audience references (Sylt, Brötchen, Deutsche Bahn …). See
 
 ## Workflow
 
-1. **Topic**: the user's role, or pick one (public figure, scene type, job).
-   Check `ben-ist-heute/SERIE.md` for duplicates; use the teaser of the last
-   episode if there is one.
+1. **Topic**: the user's group, or the best open one in `references/themen.md`
+   (groups only, no single persons). Check `ben-ist-heute/SERIE.md` for
+   duplicates; use the teaser of the last episode if it is a group.
 2. **Scaffold**: `bash .claude/skills/ben-ist-heute/scripts/new-episode.sh <slug> "<Rolle>"`. Until steps 5 and 7 have written `assets/voiceover.wav` and `assets/sfx.wav`, `lint` reports `audio_src_not_found` — expected.
 3. **Script** → `script.txt` (one sentence group per line, `*Pointe*` marks
    for the yellow caption words).
