@@ -3,7 +3,7 @@
 //   eyes  .e-open .e-closed .e-wide .e-smug
 //   mouth .m-smile .m-open .m-grin .m-pout .m-flat
 //   hair  .h-base .h-trump .h-bob .h-bald
-//   acc   .acc-chef .acc-cap .acc-glasses .acc-suit .acc-head
+//   acc   .acc-chef .acc-cap .acc-glasses .acc-suit .acc-head .acc-pods
 // Colours come from CSS variables on the wrapper: --skin --suit --hair --pants
 window.benSVG = function (o = {}) {
   const hair = o.hair || "base";
@@ -40,7 +40,7 @@ window.benSVG = function (o = {}) {
     </g>
     <circle cx="186" cy="270" r="6" fill="#ffd23f"/>
   </g>
-  <g class="acc-hood" opacity="${acc.length && !a("suit") ? 0 : a("suit") ? 0 : 1}">
+  <g class="acc-hood" opacity="${a("suit") ? 0 : 1}">
     <path d="M124,236 Q150,262 176,236" stroke="rgba(0,0,0,.18)" stroke-width="6" fill="none"/>
     <line x1="138" y1="250" x2="136" y2="290" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
     <line x1="162" y1="250" x2="164" y2="290" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
@@ -117,10 +117,39 @@ window.benSVG = function (o = {}) {
     <rect x="140" y="138" width="20" height="8" fill="#111"/>
     <path d="M90,136 L108,136" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
   </g>
+  <g class="acc-pods" opacity="${a("pods")}">
+    <rect x="30" y="146" width="14" height="34" rx="7" fill="#fff" stroke="#c9ced8" stroke-width="3"/>
+    <rect x="256" y="146" width="14" height="34" rx="7" fill="#fff" stroke="#c9ced8" stroke-width="3"/>
+  </g>
   <g class="acc-head" opacity="${a("head")}">
     <path d="M44,150 Q40,30 150,30 Q260,30 256,150" stroke="#222" stroke-width="12" fill="none"/>
     <rect x="22" y="128" width="36" height="58" rx="14" fill="#222"/><rect x="242" y="128" width="36" height="58" rx="14" fill="#222"/>
   </g>
+</svg>`;
+};
+
+// rental e-scooter, side view (viewBox 0 0 520 420): deck top y=360,
+// handlebar ~ (380..450, 196). Parts: .sc-deck .sc-stem .sc-disp .sc-bell
+window.scooterSVG = function (o = {}) {
+  const c = o.color || "#2ec27e";
+  return `
+<svg viewBox="0 0 520 420" width="100%" height="100%" overflow="visible">
+  <ellipse cx="270" cy="414" rx="230" ry="10" fill="rgba(0,0,0,.14)"/>
+  <g class="sc-stem">
+    <path d="M444,378 L404,206" stroke="#2b2f3f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M436,346 L408,224" stroke="${c}" stroke-width="12" stroke-linecap="round"/>
+    <rect x="364" y="186" width="96" height="22" rx="11" fill="#2b2f3f"/>
+    <rect x="352" y="184" width="30" height="26" rx="10" fill="#1b1b22"/>
+    <rect class="sc-disp" x="392" y="214" width="34" height="22" rx="5" fill="#9ff7c8" stroke="#2b2f3f" stroke-width="4"/>
+    <circle class="sc-bell" cx="446" cy="180" r="12" fill="#ffd23f" stroke="#2b2f3f" stroke-width="4"/>
+  </g>
+  <g class="sc-deck">
+    <path d="M70,362 L430,362 Q446,362 446,378 L446,384 L70,384 Q54,384 54,372 Q54,362 70,362Z" fill="${c}" stroke="#2b2f3f" stroke-width="6"/>
+    <rect x="120" y="366" width="140" height="10" rx="5" fill="rgba(0,0,0,.25)"/>
+    <path d="M60,372 L30,348" stroke="#2b2f3f" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <circle cx="86" cy="388" r="28" fill="#1b1b22"/><circle cx="86" cy="388" r="11" fill="#9aa1b2"/>
+  <circle cx="448" cy="388" r="28" fill="#1b1b22"/><circle cx="448" cy="388" r="11" fill="#9aa1b2"/>
 </svg>`;
 };
 
@@ -180,6 +209,21 @@ window.ICONS = {
     '<path d="M16,56 Q28,40 40,56 T64,56 T88,56" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>',
   ],
 };
+Object.assign(window.ICONS, {
+  scooter: [
+    "#2ec27e",
+    '<path d="M64,26 L72,66" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M56,24 L74,24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M24,66 L74,66" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="28" cy="72" r="8" fill="#fff"/><circle cx="74" cy="72" r="8" fill="#fff"/>',
+  ],
+  dumbbell: [
+    "#e63946",
+    '<rect x="18" y="34" width="12" height="32" rx="4" fill="#fff"/><rect x="70" y="34" width="12" height="32" rx="4" fill="#fff"/><rect x="30" y="40" width="8" height="20" rx="3" fill="#fff"/><rect x="62" y="40" width="8" height="20" rx="3" fill="#fff"/><rect x="38" y="46" width="24" height="8" fill="#fff"/>',
+  ],
+  bolt: ["#ffb703", '<path d="M56,14 L28,56 L48,56 L42,86 L72,42 L52,42Z" fill="#fff"/>'],
+  helmet: [
+    "#3a86ff",
+    '<path d="M18,64 Q18,24 52,24 Q84,24 84,60 L84,66 L18,66Z" fill="#fff"/><path d="M40,32 L40,52 M56,28 L56,52" stroke="#3a86ff" stroke-width="5" stroke-linecap="round"/>',
+  ],
+});
 window.iconSVG = function (k, size = 100) {
   const [bg, g] = window.ICONS[k];
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}"><circle cx="50" cy="50" r="48" fill="${bg}"/>${g}</svg>`;

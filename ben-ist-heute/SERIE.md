@@ -11,8 +11,9 @@ Format (abgeleitet aus den Referenz-TikToks „Lukas ist heute …“, eigene Fi
 - Stimme: ElevenLabs Jan (`keqaIOtp0ePlmN5jgQfy`, eleven_v3), trocken/deadpan. **Tempo wie die Referenzvideos** (~3,5 Silben/s): Pausen auf ~0,25 s gekürzt, **×1,15** (`scripts/tighten.py`; 2026-12-03 erst ×1,28, dann auf Wunsch etwas langsamer). Stimme auf −14 LUFS, Soundeffekte Lautstärke 0,65. Alle Timings laufen über `T()` (assets/cuts.js), Länge = letztes Wort + 1,6 s.
 - **Keine Musik** (Wunsch 2026-12-03): nur Stimme + Soundeffekte (synthetisch, `trump/scripts/sfx.py`).
 
-| #   | Folge        | Teaser für nächste Folge |
-| --- | ------------ | ------------------------ |
-| 1   | Donald Trump | Haftbefehl               |
+| #   | Folge            | Teaser für nächste Folge |
+| --- | ---------------- | ------------------------ |
+| 1   | Donald Trump     | Haftbefehl               |
+| 2   | E-Scooter-Fahrer | Gym Bro                  |
 
 **Ab Folge 2 nur Personengruppen / Typen** (keine Einzelpersonen), immer lustig und leicht übertrieben (User, 2026-12-03). Themenliste: `.claude/skills/ben-ist-heute/references/themen.md`. Der Teaser „Haftbefehl“ in #1 passt nicht mehr zur Regel.

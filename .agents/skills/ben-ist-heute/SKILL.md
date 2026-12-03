@@ -104,3 +104,6 @@ scene, German audience references (Sylt, Brötchen, Deutsche Bahn …). See
 - Intentional overlaps (typed letters, hearts, a stamp over a sign) need `data-layout-allow-overlap` or `check` fails.
 - Hugging Face is blocked (no Whisper) — the word timings come from the ElevenLabs result.
 - Pre-commit runs build + lint: run `bun install` once per session; a skill under `.claude/skills/` must be mirrored byte-identical into `.agents/skills/` (`cp -r .claude/skills/ben-ist-heute .agents/skills/`).
+- Preview tiles: `snap.cjs` names frames `f_<time>.png`; a shell glob sorts `f_0013.png` before `f_0010.6.png`, so pass a fixed time list with one decimal each (e.g. `13.0`) or list the files with `sort -t_ -k2 -g`.
+- Props that fall or slide out (bell, pin) must leave the frame completely (y ≥ 1300) or they stay visible in the corner until the scene ends.
+- `assets/ben.js` has `scooterSVG()` and the `acc-pods` part since #2 (E-Scooter); passengers on one vehicle = extra `.ben` divs with their own outfit classes.
