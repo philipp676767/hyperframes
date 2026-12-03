@@ -132,6 +132,7 @@ packages/studio/data/
 !.claude/skills/oversized-cursor
 !.claude/skills/bau-erklaervideo
 !.claude/skills/youtube-erklaervideo
+!.claude/skills/ben-ist-heute
 
 .agents/*
 !.agents/skills
@@ -143,6 +144,9 @@ packages/studio/data/
 !.agents/skills/seam-craft
 !.agents/skills/captions-overlay
 !.agents/skills/oversized-cursor
+!.agents/skills/bau-erklaervideo
+!.agents/skills/youtube-erklaervideo
+!.agents/skills/ben-ist-heute
 skills-lock.json
 
 # Skills from other PRs (not managed here)

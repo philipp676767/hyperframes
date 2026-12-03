@@ -1,5 +1,7 @@
 # Serie „Ben ist heute …“
 
+Neue Folgen baut der Skill `ben-ist-heute` (`.claude/skills/ben-ist-heute/`).
+
 Format (abgeleitet aus den Referenz-TikToks „Lukas ist heute …“, eigene Figur & eigener Look):
 
 - 9:16, 1080×1920, ~60–65 s, Flat-Vector-Cartoon, Figur **Ben** (SVG, `trump/assets/ben.js`, Teile per Timeline umschaltbar).

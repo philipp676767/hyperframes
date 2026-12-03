@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="de" data-resolution="portrait">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ben ist heute Donald Trump</title>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/ben.js"></script>
+    <script src="assets/cuts.js"></script>
+    <style>
+      @font-face {
+        font-family: "Baloo";
+        font-weight: 700;
+        src: url("assets/fonts/baloo-2-latin-700-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Baloo";
+        font-weight: 800;
+        src: url("assets/fonts/baloo-2-latin-800-normal.woff2") format("woff2");
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1d1b2b;
+      }
+      body {
+        font-family: "Baloo", system-ui, sans-serif;
+        font-weight: 800;
+        color: #23263a;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1d1b2b;
+      }
+      .abs {
+        position: absolute;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: 0;
+      }
+      .cam {
+        position: absolute;
+        inset: 0;
+        transform-origin: 540px 1100px;
+      }
+      .ben {
+        position: absolute;
+        width: 380px;
+        height: 557px;
+        --skin: #f7cda6;
+        --suit: #26a69a;
+        --hair: #6b4428;
+      }
+      .ben.trump {
+        --suit: #1f2a48;
+        --pants: #1a2340;
+      }
+      .ben.orange {
+        --skin: #f39a4a;
+      }
+      .floor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      /* clock chip */
+      .clock {
+        position: absolute;
+        left: 540px;
+        top: 118px;
+        background: #23263a;
+        color: #fff;
+        border-radius: 60px;
+        padding: 4px 34px 0 24px;
+        height: 86px;
+        font-size: 58px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        letter-spacing: 1px;
+      }
+      .clock svg {
+        width: 52px;
+        height: 52px;
+        margin-top: -4px;
+      }
+      /* stickers */
+      .stk {
+        position: absolute;
+        left: 540px;
+        top: 236px;
+        white-space: nowrap;
+        background: #fff;
+        border: 7px solid #23263a;
+        border-radius: 60px;
+        padding: 6px 38px 0;
+        font-size: 54px;
+        line-height: 76px;
+        text-transform: uppercase;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+      }
+      .stk.y {
+        background: #ffd23f;
+      }
+      .stk.r {
+        background: #ef3b4f;
+        color: #fff;
+      }
+      .stk.g {
+        background: #2ec27e;
+        color: #fff;
+      }
+      .stk small {
+        font-size: 34px;
+        opacity: 0.7;
+      }
+      /* captions */
+      #captions {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 1655px;
+        height: 230px;
+        text-align: center;
+      }
+      .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        opacity: 0;
+        font-size: 66px;
+        line-height: 1.08;
+        color: #fff;
+        -webkit-text-stroke: 13px #17151f;
+        paint-order: stroke fill;
+        text-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+      }
+      .cap .hl {
+        color: #ffd23f;
+      }
+      .bubble {
+        position: absolute;
+        background: #fff;
+        border: 6px solid #23263a;
+        border-radius: 34px;
+        padding: 10px 30px 2px;
+        font-size: 50px;
+        white-space: nowrap;
+      }
+      .bubble::after {
+        content: "";
+        position: absolute;
+        left: 50px;
+        bottom: -30px;
+        border: 16px solid transparent;
+        border-top: 18px solid #23263a;
+      }
+      .stamp {
+        position: absolute;
+        border: 12px solid currentColor;
+        border-radius: 22px;
+        padding: 14px 40px 0;
+        font-size: 120px;
+        line-height: 1;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.92);
+      }
+      .card {
+        position: absolute;
+        background: #fff;
+        border-radius: 28px;
+        box-shadow: 0 14px 0 rgba(0, 0, 0, 0.2);
+      }
+      .reel {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        top: 520px;
+        height: 132px;
+        background: #23263a;
+        overflow: hidden;
+      }
+      .reel-strip {
+        position: absolute;
+        top: 12px;
+        left: 0;
+        display: flex;
+        gap: 22px;
+      }
+      .reel-ring {
+        position: absolute;
+        left: 540px;
+        top: 586px;
+        width: 132px;
+        height: 132px;
+        margin: -66px 0 0 -66px;
+        border-radius: 50%;
+        border: 8px solid #ffd23f;
+        box-shadow: 0 0 30px #ffd23f;
+      }
+      .follow {
+        position: absolute;
+        left: 540px;
+        width: 900px;
+        text-align: center;
+        color: #fff;
+      }
+      .follow .ava {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        margin: 0 auto;
+        background: #ffe7a3;
+        border: 12px solid #fff;
+        overflow: hidden;
+        position: relative;
+      }
+      .follow h1 {
+        font-size: 132px;
+        line-height: 1;
+        color: #ff3b5c;
+        -webkit-text-stroke: 10px #fff;
+        paint-order: stroke fill;
+        margin-top: 26px;
+      }
+      .follow p {
+        font-size: 50px;
+        margin-top: 4px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="52.46"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ================= S0 INTRO: Rollen-Roulette ================= -->
+      <div class="scene" id="s0">
+        <div class="cam">
+          <div
+            class="abs"
+            id="s0-sky"
+            style="inset: 0; background: linear-gradient(#ff8a5b, #ffc58a)"
+          ></div>
+          <div
+            class="abs"
+            id="s0-sky2"
+            style="inset: 0; background: linear-gradient(#1d2b5a, #c0392b); opacity: 0"
+          ></div>
+          <svg
+            class="abs"
+            style="left: 0; top: 880px"
+            width="1080"
+            height="420"
+            viewBox="0 0 1080 420"
+          >
+            <g fill="rgba(35,38,58,.55)">
+              <rect x="0" y="210" width="90" height="210" />
+              <rect x="100" y="150" width="70" height="270" />
+              <rect x="180" y="240" width="110" height="180" />
+              <rect x="300" y="120" width="80" height="300" />
+              <rect x="392" y="200" width="100" height="220" />
+              <rect x="512" y="70" width="18" height="350" />
+              <circle cx="521" cy="96" r="34" />
+              <rect x="518" y="0" width="6" height="70" />
+              <rect x="560" y="180" width="90" height="240" />
+              <rect x="664" y="230" width="120" height="190" />
+              <rect x="796" y="140" width="80" height="280" />
+              <rect x="890" y="200" width="190" height="220" />
+            </g>
+          </svg>
+          <div class="floor" style="top: 1290px; background: #7ccf6b"></div>
+          <svg
+            class="abs"
+            style="left: 0; top: 1290px"
+            width="1080"
+            height="630"
+            viewBox="0 0 1080 630"
+          >
+            <path d="M470,0 L610,0 L900,630 L180,630Z" fill="#f2dfb6" />
+          </svg>
+          <svg
+            class="abs"
+            style="left: 40px; top: 1150px"
+            width="260"
+            height="260"
+            viewBox="0 0 260 260"
+          >
+            <rect x="118" y="120" width="24" height="130" fill="#7a5134" />
+            <circle cx="130" cy="96" r="90" fill="#4caf50" />
+            <circle cx="90" cy="120" r="60" fill="#43a047" />
+          </svg>
+          <svg
+            class="abs"
+            style="left: 790px; top: 1130px"
+            width="260"
+            height="280"
+            viewBox="0 0 260 280"
+          >
+            <rect x="118" y="130" width="24" height="140" fill="#7a5134" />
+            <circle cx="130" cy="100" r="96" fill="#4caf50" />
+            <circle cx="174" cy="126" r="60" fill="#43a047" />
+          </svg>
+          <div
+            class="abs"
+            style="
+              left: 0;
+              right: 0;
+              top: 250px;
+              text-align: center;
+              color: #fff;
+              font-size: 56px;
+              text-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+            "
+          >
+            Ben ist heute
+          </div>
+          <div
+            class="abs"
+            id="roles"
+            style="
+              left: 0;
+              right: 0;
+              top: 318px;
+              height: 160px;
+              text-align: center;
+              color: #fff;
+              font-size: 124px;
+              line-height: 150px;
+              text-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+            "
+          ></div>
+          <div class="reel"><div class="reel-strip" id="reel"></div></div>
+          <div class="reel-ring"></div>
+          <div class="ben" id="ben0" style="left: 350px; top: 1060px"></div>
+          <div class="abs" id="rain" style="inset: 0"></div>
+          <div class="abs" id="flash0" style="inset: 0; background: #fff; opacity: 0"></div>
+        </div>
+      </div>
+
+      <!-- ================= S1 06:00 Schlafzimmer / Post ================= -->
+      <div class="scene" id="s1">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: #d9e2f7"></div>
+          <div
+            class="abs"
+            style="left: 0; right: 0; top: 1000px; height: 24px; background: #c3cde8"
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 640px;
+              top: 560px;
+              width: 300px;
+              height: 340px;
+              background: #ffcf8a;
+              border: 16px solid #fff;
+              border-radius: 12px;
+              overflow: hidden;
+            "
+          >
+            <div
+              class="abs"
+              id="s1-sun"
+              style="
+                left: 90px;
+                top: 200px;
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                background: #ff8f3f;
+              "
+            ></div>
+            <div
+              class="abs"
+              style="left: 126px; top: 0; width: 16px; height: 340px; background: #fff"
+            ></div>
+          </div>
+          <div class="floor" style="top: 1420px; background: #9c7a5f"></div>
+          <div
+            class="abs"
+            style="
+              left: 40px;
+              top: 1240px;
+              width: 420px;
+              height: 230px;
+              background: #5c6bc0;
+              border-radius: 24px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 40px;
+              top: 1180px;
+              width: 150px;
+              height: 110px;
+              background: #fff;
+              border-radius: 30px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 20px;
+              top: 1140px;
+              width: 40px;
+              height: 350px;
+              background: #3f4a8a;
+              border-radius: 16px;
+            "
+          ></div>
+          <div class="ben trump" id="ben1" style="left: 520px; top: 1050px"></div>
+          <div
+            class="abs"
+            id="zzz"
+            style="left: 800px; top: 980px; font-size: 70px; color: #5c6bc0"
+          >
+            z<span style="font-size: 52px">z</span><span style="font-size: 38px">z</span>
+          </div>
+          <!-- phone -->
+          <div
+            class="abs"
+            id="phone"
+            style="
+              left: 120px;
+              top: 380px;
+              width: 560px;
+              height: 700px;
+              background: #23263a;
+              border-radius: 60px;
+              padding: 26px;
+            "
+          >
+            <div
+              style="
+                width: 100%;
+                height: 100%;
+                background: #fff;
+                border-radius: 38px;
+                padding: 34px 30px;
+                position: relative;
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 18px">
+                <div
+                  style="
+                    width: 96px;
+                    height: 96px;
+                    border-radius: 50%;
+                    background: #f2c043;
+                    position: relative;
+                    overflow: hidden;
+                  "
+                >
+                  <div
+                    class="ben trump"
+                    style="width: 130px; height: 190px; left: -17px; top: 4px"
+                  ></div>
+                </div>
+                <div>
+                  <div style="font-size: 42px; line-height: 1">
+                    Ben <span style="color: #1d9bf0">●</span>
+                  </div>
+                  <div style="font-size: 30px; color: #8a8fa3; font-weight: 700">
+                    @der_echte_ben · 06:00
+                  </div>
+                </div>
+              </div>
+              <div
+                id="post"
+                data-layout-allow-overlap
+                style="font-size: 78px; line-height: 1.02; margin-top: 40px; min-height: 220px"
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  left: 30px;
+                  right: 30px;
+                  bottom: 34px;
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 40px;
+                  color: #8a8fa3;
+                "
+              >
+                <span>Antworten 0</span
+                ><span id="likes" style="color: #ff3b5c">♥ <b id="likeN">0</b> Likes</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card abs"
+            id="likeNote"
+            style="
+              left: 180px;
+              top: 1110px;
+              padding: 18px 34px 8px;
+              font-size: 44px;
+              display: flex;
+              align-items: center;
+              gap: 16px;
+              opacity: 0;
+            "
+          >
+            <span style="color: #ff3b5c; font-size: 52px">♥</span>
+            <span><b>Ben</b> gefällt das.</span>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">06:00</div>
+        <div class="stk" id="s1-k1">Sofort posten</div>
+        <div class="stk y" id="s1-k2">Quelle: Ben</div>
+      </div>
+
+      <!-- ================= S2 07:00 Bad / Selbstbräuner ================= -->
+      <div class="scene" id="s2">
+        <div class="cam">
+          <div
+            class="abs"
+            style="
+              inset: 0;
+              background-color: #eaf6f8;
+              background-image:
+                linear-gradient(#cfe6ea 4px, transparent 4px),
+                linear-gradient(90deg, #cfe6ea 4px, transparent 4px);
+              background-size: 120px 120px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 300px;
+              top: 420px;
+              width: 480px;
+              height: 560px;
+              border-radius: 240px;
+              background: #bfe3ef;
+              border: 18px solid #fff;
+            "
+          ></div>
+          <div class="floor" style="top: 1420px; background: #7fb3c2"></div>
+          <div
+            class="abs"
+            style="left: 0; right: 0; top: 1380px; height: 60px; background: #fff"
+          ></div>
+          <div class="ben trump" id="ben2" style="left: 350px; top: 1050px"></div>
+          <!-- tan bottles -->
+          <div
+            class="abs tan"
+            id="tan1"
+            style="left: 90px; top: 900px; width: 170px; height: 330px"
+          ></div>
+          <div
+            class="abs tan"
+            id="tan2"
+            style="left: 820px; top: 860px; width: 170px; height: 330px"
+          ></div>
+          <div
+            class="abs tan"
+            id="tan3"
+            style="left: 60px; top: 560px; width: 150px; height: 290px"
+          ></div>
+          <div
+            class="abs tan"
+            id="tan4"
+            style="left: 860px; top: 520px; width: 150px; height: 290px"
+          ></div>
+          <div class="abs" id="mist" style="inset: 0"></div>
+          <!-- orange scale -->
+          <div class="abs" style="left: 150px; right: 150px; top: 400px; height: 120px">
+            <div
+              style="
+                height: 44px;
+                border-radius: 22px;
+                border: 6px solid #23263a;
+                background: linear-gradient(90deg, #f7cda6, #f3a35a, #ef7d16);
+              "
+            ></div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 34px;
+                margin-top: 6px;
+              "
+            >
+              <span>HELL</span><span>ORANGE</span>
+            </div>
+            <div
+              class="abs"
+              id="scaleMark"
+              style="
+                left: 0;
+                top: -30px;
+                width: 20px;
+                height: 100px;
+                margin-left: -10px;
+                background: #23263a;
+                border-radius: 10px;
+              "
+            ></div>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">07:00</div>
+        <div class="stk" id="s2-k1">Bräune: an</div>
+        <div class="stk y" id="s2-k2">Stufe: Kürbis</div>
+      </div>
+
+      <!-- ================= S3 08:00 Orkan ================= -->
+      <div class="scene" id="s3">
+        <div class="cam" id="cam3">
+          <div class="abs" style="inset: 0; background: linear-gradient(#56627d, #8b97ad)"></div>
+          <svg
+            class="abs"
+            style="left: 0; top: 880px"
+            width="1080"
+            height="560"
+            viewBox="0 0 1080 560"
+          >
+            <g fill="#4a5470">
+              <rect x="0" y="200" width="160" height="360" />
+              <rect x="180" y="120" width="140" height="440" />
+              <rect x="700" y="160" width="160" height="400" />
+              <rect x="880" y="60" width="200" height="500" />
+            </g>
+          </svg>
+          <div class="floor" style="top: 1420px; background: #5d6577"></div>
+          <div
+            class="abs"
+            id="tree3"
+            style="
+              left: 40px;
+              top: 960px;
+              width: 300px;
+              height: 480px;
+              transform-origin: 150px 470px;
+            "
+          >
+            <svg viewBox="0 0 300 480" width="300" height="480">
+              <rect x="136" y="200" width="28" height="280" fill="#6d4c3d" />
+              <circle cx="150" cy="150" r="120" fill="#3e8e41" />
+              <circle cx="90" cy="190" r="70" fill="#357a38" />
+            </svg>
+          </div>
+          <div
+            class="abs"
+            id="rainL"
+            style="
+              left: -300px;
+              top: -200px;
+              width: 1700px;
+              height: 2400px;
+              background: repeating-linear-gradient(
+                105deg,
+                transparent 0 46px,
+                rgba(255, 255, 255, 0.35) 46px 50px
+              );
+            "
+          ></div>
+          <div class="ben trump orange" id="ben3" style="left: 430px; top: 1050px"></div>
+          <div class="abs fly" id="umb" style="left: -200px; top: 700px; font-size: 0">
+            <svg viewBox="0 0 200 200" width="200" height="200">
+              <path d="M10,100 Q100,0 190,100 Z" fill="#e63946" />
+              <path
+                d="M100,100 L100,180 Q100,196 84,196"
+                stroke="#333"
+                stroke-width="8"
+                fill="none"
+              />
+            </svg>
+          </div>
+          <div class="abs fly" id="sign" style="left: -260px; top: 520px">
+            <div
+              style="
+                background: #ffd23f;
+                border: 6px solid #23263a;
+                border-radius: 12px;
+                padding: 8px 24px 0;
+                font-size: 48px;
+              "
+            >
+              HALTESTELLE
+            </div>
+          </div>
+          <div class="abs" id="leaves" style="inset: 0"></div>
+          <div class="abs" id="wind" style="inset: 0"></div>
+          <div class="abs" id="ruler" style="left: 640px; top: 820px; opacity: 0">
+            <div
+              style="
+                background: #ffd23f;
+                border: 6px solid #23263a;
+                border-radius: 16px;
+                padding: 6px 26px 0;
+                font-size: 56px;
+              "
+            >
+              0,0 mm
+            </div>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">08:00</div>
+        <div class="stk" id="s3-k1">Windstärke 12</div>
+        <div class="stk y" id="s3-k2">Frisur: hält</div>
+      </div>
+
+      <!-- ================= S4 09:00 Frühstück / Zoll ================= -->
+      <div class="scene" id="s4">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: #fbefd9"></div>
+          <div
+            class="abs"
+            style="left: 0; right: 0; top: 900px; height: 30px; background: #f0dcb8"
+          ></div>
+          <div class="floor" style="top: 1420px; background: #c58f62"></div>
+          <div
+            class="abs"
+            style="
+              left: 80px;
+              top: 1000px;
+              width: 620px;
+              height: 40px;
+              background: #8d5a3b;
+              border-radius: 10px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="left: 120px; top: 1040px; width: 30px; height: 390px; background: #7a4b30"
+          ></div>
+          <div
+            class="abs"
+            style="left: 630px; top: 1040px; width: 30px; height: 390px; background: #7a4b30"
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 200px;
+              top: 950px;
+              width: 380px;
+              height: 60px;
+              border-radius: 50%;
+              background: #fff;
+              border: 6px solid #e0e0e0;
+            "
+          ></div>
+          <div class="abs" id="roll" style="left: 270px; top: 830px; width: 240px; height: 150px">
+            <svg viewBox="0 0 240 150" width="240" height="150">
+              <ellipse cx="120" cy="90" rx="115" ry="60" fill="#d9954f" />
+              <ellipse cx="120" cy="80" rx="100" ry="46" fill="#e8a862" />
+              <path
+                d="M60,70 Q120,40 180,70"
+                stroke="#b97535"
+                stroke-width="8"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div
+            class="abs"
+            id="flagpick"
+            style="left: 400px; top: 690px; width: 120px; height: 170px"
+          >
+            <div
+              style="
+                position: absolute;
+                left: 12px;
+                top: 0;
+                width: 8px;
+                height: 170px;
+                background: #8d6e63;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 20px;
+                top: 4px;
+                width: 100px;
+                height: 66px;
+                border: 4px solid #23263a;
+                background: linear-gradient(#111 0 33%, #dd0000 33% 66%, #ffce00 66%);
+              "
+            ></div>
+          </div>
+          <div
+            class="card abs"
+            id="tag"
+            style="
+              left: 100px;
+              top: 470px;
+              width: 420px;
+              padding: 22px 30px 10px;
+              text-align: center;
+              transform: rotate(-4deg);
+            "
+          >
+            <div style="font-size: 38px; color: #8a8fa3">BRÖTCHEN</div>
+            <div style="position: relative; height: 120px">
+              <div
+                id="price1"
+                class="abs"
+                style="left: 0; right: 0; font-size: 110px; line-height: 120px"
+              >
+                0,50 €
+              </div>
+              <div
+                id="price2"
+                class="abs"
+                style="
+                  left: 0;
+                  right: 0;
+                  font-size: 110px;
+                  line-height: 120px;
+                  color: #ef3b4f;
+                  opacity: 0;
+                "
+              >
+                1,50 €
+              </div>
+            </div>
+          </div>
+          <div
+            class="stamp abs"
+            id="zoll"
+            style="
+              left: 560px;
+              top: 450px;
+              color: #ef3b4f;
+              font-size: 100px;
+              transform: rotate(8deg);
+              opacity: 0;
+            "
+          >
+            ZOLL<br />+200 %
+          </div>
+          <div class="ben trump orange" id="ben4" style="left: 670px; top: 1050px"></div>
+          <div class="abs" id="coins" style="inset: 0"></div>
+          <div
+            class="card abs"
+            id="receipt"
+            style="
+              left: 90px;
+              top: 1080px;
+              width: 420px;
+              padding: 24px 30px 14px;
+              font-size: 40px;
+              opacity: 0;
+              transform: rotate(-3deg);
+            "
+          >
+            <div style="text-align: center; font-size: 36px; color: #8a8fa3">QUITTUNG</div>
+            <div style="display: flex; justify-content: space-between">
+              <span>Brötchen</span><span>0,50</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: #ef3b4f">
+              <span>Zoll</span><span>1,00</span>
+            </div>
+            <div style="border-top: 4px dashed #ccc; margin: 8px 0"></div>
+            <div style="display: flex; justify-content: space-between">
+              <span>Kunde:</span><span>BEN</span>
+            </div>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">09:00</div>
+        <div class="stk" id="s4-k1">Made in Germany</div>
+        <div class="stk r" id="s4-k2">Zahlt: Ben</div>
+      </div>
+
+      <!-- ================= S5 11:00 Golf ================= -->
+      <div class="scene" id="s5">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: linear-gradient(#8fd3ff, #d9f1ff)"></div>
+          <div
+            class="abs"
+            style="
+              left: 120px;
+              top: 420px;
+              width: 220px;
+              height: 80px;
+              border-radius: 40px;
+              background: #fff;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 700px;
+              top: 560px;
+              width: 260px;
+              height: 90px;
+              border-radius: 45px;
+              background: #fff;
+            "
+          ></div>
+          <svg
+            class="abs"
+            style="left: 0; top: 980px"
+            width="1080"
+            height="440"
+            viewBox="0 0 1080 440"
+          >
+            <path d="M0,200 Q270,60 540,160 T1080,120 L1080,440 L0,440Z" fill="#66bb6a" />
+          </svg>
+          <div class="floor" style="top: 1300px; background: #4caf50"></div>
+          <div
+            class="abs"
+            style="
+              left: 700px;
+              top: 1390px;
+              width: 200px;
+              height: 56px;
+              border-radius: 50%;
+              background: #43a047;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 765px;
+              top: 1404px;
+              width: 70px;
+              height: 28px;
+              border-radius: 50%;
+              background: #1b3d1d;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="left: 796px; top: 1090px; width: 10px; height: 330px; background: #eee"
+          ></div>
+          <div
+            class="abs"
+            id="gflag"
+            style="
+              left: 806px;
+              top: 1094px;
+              width: 0;
+              height: 0;
+              border-left: 130px solid #ef3b4f;
+              border-top: 44px solid transparent;
+              border-bottom: 44px solid transparent;
+              transform-origin: 0 50%;
+            "
+          ></div>
+          <div class="ben trump orange" id="ben5" style="left: 120px; top: 1000px"></div>
+          <div
+            class="abs"
+            id="club"
+            style="
+              left: 430px;
+              top: 1290px;
+              width: 12px;
+              height: 250px;
+              background: #bbb;
+              border-radius: 6px;
+              transform-origin: 6px 0;
+              transform: rotate(-20deg);
+            "
+          ></div>
+          <div
+            class="abs"
+            id="gball"
+            style="
+              left: 470px;
+              top: 1470px;
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              background: #fff;
+              border: 3px solid #ccc;
+            "
+          ></div>
+          <div
+            class="card abs"
+            id="score"
+            style="
+              left: 600px;
+              top: 700px;
+              width: 380px;
+              padding: 20px 30px 10px;
+              text-align: center;
+              opacity: 0;
+            "
+          >
+            <div style="font-size: 38px; color: #8a8fa3">SCHLÄGE</div>
+            <div style="font-size: 150px; line-height: 1">1</div>
+            <div style="font-size: 30px; color: #8a8fa3">*offiziell (laut Ben)</div>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">11:00</div>
+        <div class="stk" id="s5-k1">
+          Arbeit<span
+            class="abs"
+            id="strike"
+            style="
+              left: 26px;
+              right: 26px;
+              top: 36px;
+              height: 10px;
+              background: #ef3b4f;
+              border-radius: 5px;
+              transform-origin: 0 50%;
+            "
+          ></span>
+        </div>
+        <div class="stk g" id="s5-k2">Hole in One*</div>
+      </div>
+
+      <!-- ================= S6 13:00 Pressekonferenz ================= -->
+      <div class="scene" id="s6">
+        <div class="cam" id="cam6">
+          <div
+            class="abs"
+            style="inset: 0; background: radial-gradient(circle at 50% 40%, #3557a8, #1c2c5e)"
+          ></div>
+          <div
+            class="abs"
+            style="
+              inset: 0;
+              background-image: radial-gradient(rgba(255, 255, 255, 0.18) 6px, transparent 7px);
+              background-size: 110px 110px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 330px;
+              top: 400px;
+              width: 420px;
+              height: 420px;
+              border-radius: 50%;
+              border: 14px solid #ffd23f;
+              background: #1c2c5e;
+              color: #ffd23f;
+              text-align: center;
+              font-size: 120px;
+              line-height: 420px;
+            "
+            data-layout-allow-overlap
+          >
+            BEN
+          </div>
+          <div class="floor" style="top: 1400px; background: #2a2340"></div>
+          <div class="ben trump orange" id="ben6" style="left: 120px; top: 950px"></div>
+          <div
+            class="abs"
+            style="
+              left: 110px;
+              top: 1240px;
+              width: 400px;
+              height: 260px;
+              background: #6b4a2f;
+              border-radius: 18px 18px 0 0;
+              border-bottom: none;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 215px;
+              top: 1300px;
+              width: 190px;
+              height: 120px;
+              border-radius: 50%;
+              background: #ffd23f;
+              border: 10px solid #c99a1d;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 255px;
+              top: 1150px;
+              width: 12px;
+              height: 100px;
+              background: #333;
+              transform: rotate(-15deg);
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 350px;
+              top: 1150px;
+              width: 12px;
+              height: 100px;
+              background: #333;
+              transform: rotate(15deg);
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 240px;
+              top: 1130px;
+              width: 34px;
+              height: 44px;
+              border-radius: 14px;
+              background: #222;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 350px;
+              top: 1130px;
+              width: 34px;
+              height: 44px;
+              border-radius: 14px;
+              background: #222;
+            "
+          ></div>
+          <div
+            class="ben"
+            id="rep6"
+            style="
+              left: 680px;
+              top: 1110px;
+              width: 320px;
+              height: 469px;
+              --skin: #c68b62;
+              --suit: #e76f51;
+              --hair: #2b1d17;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 900px;
+              top: 1390px;
+              width: 90px;
+              height: 110px;
+              background: #fff;
+              border: 5px solid #23263a;
+              border-radius: 6px;
+            "
+          ></div>
+          <div class="bubble" id="q6" style="left: 520px; top: 900px">Wie spät ist es?</div>
+          <div class="abs" id="flash6" style="inset: 0; background: #fff; opacity: 0"></div>
+          <div
+            class="stamp abs"
+            id="fake"
+            data-layout-allow-overlap
+            style="
+              left: 150px;
+              top: 560px;
+              color: #ef3b4f;
+              transform: rotate(-8deg);
+              opacity: 0;
+              font-size: 150px;
+            "
+          >
+            FAKE NEWS
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">13:00</div>
+        <div class="stk" id="s6-k1">Pressekonferenz</div>
+      </div>
+
+      <!-- ================= S7 15:00 Grönland / Sylt ================= -->
+      <div class="scene" id="s7">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: #4fb3e8"></div>
+          <div
+            class="abs"
+            style="
+              inset: 0;
+              background-image: radial-gradient(
+                ellipse 40px 10px at 50% 50%,
+                rgba(255, 255, 255, 0.35) 60%,
+                transparent 62%
+              );
+              background-size: 180px 120px;
+            "
+          ></div>
+          <div class="abs" id="gron" style="left: 180px; top: 420px; width: 720px; height: 760px">
+            <svg viewBox="0 0 720 760" width="720" height="760">
+              <path
+                d="M260,30 Q400,0 520,40 Q660,60 640,180 Q700,260 620,330 Q640,430 540,500 Q500,600 420,690 Q370,750 330,700 Q300,620 240,580 Q150,520 170,430 Q90,380 130,300 Q60,220 140,150 Q170,50 260,30Z"
+                fill="#f4fbff"
+                stroke="#bcdff0"
+                stroke-width="10"
+              />
+              <path
+                d="M300,200 Q380,180 440,240 Q480,330 400,380"
+                stroke="#d6edf8"
+                stroke-width="18"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="abs" style="left: 230px; top: 330px; font-size: 70px; color: #5a7d91">
+              GRÖNLAND
+            </div>
+          </div>
+          <div
+            class="card abs"
+            id="gtag"
+            style="
+              left: 600px;
+              top: 380px;
+              padding: 14px 30px 4px;
+              font-size: 52px;
+              transform: rotate(6deg);
+              background: #ffd23f;
+              border: 6px solid #23263a;
+            "
+          >
+            ZU VERKAUFEN?
+          </div>
+          <div
+            class="abs"
+            id="xx"
+            style="left: 300px; top: 520px; width: 480px; height: 480px; opacity: 0"
+          >
+            <svg viewBox="0 0 100 100" width="480" height="480">
+              <path
+                d="M15,15 L85,85 M85,15 L15,85"
+                stroke="#ef3b4f"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="abs" id="dk" style="left: 60px; top: 1000px">
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 12px;
+                height: 300px;
+                background: #8d6e63;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 12px;
+                top: 6px;
+                width: 200px;
+                height: 136px;
+                background: #c8102e;
+                border: 4px solid #23263a;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  left: 56px;
+                  top: 0;
+                  width: 26px;
+                  height: 128px;
+                  background: #fff;
+                "
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  left: 0;
+                  top: 52px;
+                  width: 192px;
+                  height: 26px;
+                  background: #fff;
+                "
+              ></div>
+            </div>
+            <div class="bubble" id="nein" style="left: 60px; top: -150px; font-size: 64px">
+              Nein.
+            </div>
+          </div>
+          <div
+            class="abs"
+            id="sylt"
+            style="left: 360px; top: 440px; width: 360px; height: 700px; opacity: 0"
+          >
+            <svg viewBox="0 0 360 700" width="360" height="700">
+              <path
+                d="M150,20 Q190,10 200,60 Q180,200 200,330 Q210,380 280,400 Q330,420 300,450 Q240,460 190,430 Q170,520 210,640 Q215,690 180,680 Q140,600 150,430 Q140,300 160,160 Q150,80 150,20Z"
+                fill="#f2e2b6"
+                stroke="#d9c38c"
+                stroke-width="10"
+              />
+            </svg>
+            <div
+              class="abs"
+              style="
+                left: -40px;
+                top: 250px;
+                font-size: 72px;
+                color: #23263a;
+                transform: rotate(-90deg);
+              "
+            >
+              SYLT
+            </div>
+            <div class="abs" id="syltflag" style="left: 250px; top: 300px; opacity: 0">
+              <div
+                style="
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  width: 8px;
+                  height: 110px;
+                  background: #eee;
+                "
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  left: 8px;
+                  top: 2px;
+                  width: 0;
+                  height: 0;
+                  border-left: 70px solid #ef3b4f;
+                  border-top: 24px solid transparent;
+                  border-bottom: 24px solid transparent;
+                "
+              ></div>
+            </div>
+          </div>
+          <div
+            class="stamp abs"
+            id="gekauft"
+            style="
+              left: 260px;
+              top: 1020px;
+              color: #2ec27e;
+              transform: rotate(-6deg);
+              opacity: 0;
+              font-size: 110px;
+            "
+          >
+            GEKAUFT
+          </div>
+          <div class="floor" style="top: 1460px; background: #a7784e"></div>
+          <div
+            class="abs"
+            style="left: 0; right: 0; top: 1440px; height: 30px; background: #8a5e3a"
+          ></div>
+          <div class="ben trump orange" id="ben7" style="left: 640px; top: 1080px"></div>
+          <div class="abs" id="cart" style="left: 860px; top: 1400px; width: 180px; height: 140px">
+            <svg viewBox="0 0 180 140" width="180" height="140">
+              <path
+                d="M10,10 L40,10 L60,90 L160,90 L170,30 L46,30"
+                stroke="#23263a"
+                stroke-width="10"
+                fill="none"
+                stroke-linejoin="round"
+              />
+              <circle cx="70" cy="118" r="14" fill="#23263a" />
+              <circle cx="150" cy="118" r="14" fill="#23263a" />
+            </svg>
+          </div>
+        </div>
+        <div class="clock" data-icon="sun">15:00</div>
+        <div class="stk" id="s7-k1">Shopping</div>
+        <div class="stk g" id="s7-k2">Plan B: Sylt</div>
+      </div>
+
+      <!-- ================= S8 19:00 Abendessen ================= -->
+      <div class="scene" id="s8">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: #3b2348"></div>
+          <div
+            class="abs"
+            style="
+              inset: 0;
+              background: repeating-linear-gradient(
+                90deg,
+                transparent 0 120px,
+                rgba(255, 255, 255, 0.05) 120px 124px
+              );
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 110px;
+              top: 380px;
+              width: 240px;
+              height: 300px;
+              border: 18px solid #d4a73a;
+              background: #5b3a6e;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 730px;
+              top: 380px;
+              width: 240px;
+              height: 300px;
+              border: 18px solid #d4a73a;
+              background: #5b3a6e;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="left: 520px; top: 0; width: 40px; height: 250px; background: #d4a73a"
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 420px;
+              top: 240px;
+              width: 240px;
+              height: 90px;
+              border-radius: 0 0 120px 120px;
+              background: #e9c35a;
+            "
+          ></div>
+          <div class="floor" style="top: 1420px; background: #2a1838"></div>
+          <div
+            class="abs"
+            style="
+              left: 60px;
+              top: 1040px;
+              width: 620px;
+              height: 400px;
+              background: #fff;
+              border-radius: 16px 16px 0 0;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 150px;
+              top: 1010px;
+              width: 440px;
+              height: 50px;
+              border-radius: 50%;
+              background: #eee;
+              border: 6px solid #ddd;
+            "
+          ></div>
+          <div class="abs" id="food" style="left: 200px; top: 820px; width: 340px; height: 220px">
+            <svg viewBox="0 0 340 220" width="340" height="220">
+              <g transform="translate(250,40)">
+                <rect x="0" y="40" width="80" height="130" rx="10" fill="#ef3b4f" />
+                <g fill="#ffd23f">
+                  <rect x="6" y="0" width="12" height="70" rx="5" />
+                  <rect x="22" y="-10" width="12" height="80" rx="5" />
+                  <rect x="38" y="4" width="12" height="66" rx="5" />
+                  <rect x="54" y="-6" width="12" height="76" rx="5" />
+                </g>
+              </g>
+              <path d="M20,110 Q30,30 130,30 Q230,30 240,110Z" fill="#e8a24c" />
+              <g fill="#fff" opacity=".8">
+                <ellipse cx="90" cy="60" rx="7" ry="4" />
+                <ellipse cx="140" cy="50" rx="7" ry="4" />
+                <ellipse cx="180" cy="70" rx="7" ry="4" />
+              </g>
+              <path d="M14,116 L246,116 L236,132 L24,132Z" fill="#7cc576" />
+              <rect x="18" y="130" width="226" height="30" rx="12" fill="#6d3b22" />
+              <path d="M18,160 L242,160 L250,172 L10,172Z" fill="#ffd23f" />
+              <path d="M18,172 L242,172 Q242,206 210,206 L50,206 Q18,206 18,172Z" fill="#e8a24c" />
+            </svg>
+          </div>
+          <div class="abs" id="cloche" style="left: 180px; top: 760px; width: 380px; height: 270px">
+            <svg viewBox="0 0 380 270" width="380" height="270">
+              <path
+                d="M10,260 Q20,40 190,40 Q360,40 370,260Z"
+                fill="#cfd8dc"
+                stroke="#90a4ae"
+                stroke-width="8"
+              />
+              <circle cx="190" cy="30" r="24" fill="#90a4ae" />
+              <path
+                d="M80,200 Q100,110 170,90"
+                stroke="#fff"
+                stroke-width="14"
+                fill="none"
+                stroke-linecap="round"
+                opacity=".7"
+              />
+            </svg>
+          </div>
+          <div
+            class="abs"
+            style="
+              left: 620px;
+              top: 900px;
+              width: 24px;
+              height: 140px;
+              background: #fff8e1;
+              border-radius: 6px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="
+              left: 620px;
+              top: 860px;
+              width: 24px;
+              height: 44px;
+              background: #ffb300;
+              border-radius: 50% 50% 40% 40%;
+            "
+          ></div>
+          <div class="ben trump orange" id="ben8" style="left: 660px; top: 1040px"></div>
+          <div
+            class="abs"
+            id="stars"
+            style="
+              left: 140px;
+              top: 560px;
+              width: 800px;
+              height: 160px;
+              display: flex;
+              justify-content: center;
+              gap: 12px;
+            "
+          ></div>
+          <div
+            class="abs"
+            id="lautben"
+            style="
+              left: 0;
+              right: 0;
+              top: 720px;
+              text-align: center;
+              color: #fff;
+              font-size: 44px;
+              opacity: 0;
+            "
+          >
+            *laut Ben
+          </div>
+        </div>
+        <div class="clock" data-icon="moon">19:00</div>
+        <div class="stk y" id="s8-k1">Sterneküche</div>
+      </div>
+
+      <!-- ================= S9 23:00 Dekrete ================= -->
+      <div class="scene" id="s9">
+        <div class="cam" id="cam9">
+          <div class="abs" style="inset: 0; background: #1f2547"></div>
+          <div
+            class="abs"
+            style="
+              left: 700px;
+              top: 380px;
+              width: 280px;
+              height: 320px;
+              background: #121733;
+              border: 16px solid #3a4275;
+              border-radius: 10px;
+            "
+          >
+            <div
+              class="abs"
+              style="
+                left: 150px;
+                top: 50px;
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                background: #fff3b0;
+                box-shadow: 0 0 40px #fff3b0;
+              "
+            ></div>
+          </div>
+          <div class="floor" style="top: 1420px; background: #151a36"></div>
+          <div
+            class="abs"
+            style="
+              left: 60px;
+              top: 1150px;
+              width: 700px;
+              height: 40px;
+              background: #5a3d2b;
+              border-radius: 8px;
+            "
+          ></div>
+          <div
+            class="abs"
+            style="left: 100px; top: 1190px; width: 620px; height: 260px; background: #4a3224"
+          ></div>
+          <div
+            class="abs"
+            id="pile"
+            style="left: 110px; top: 1150px; width: 280px; height: 0"
+          ></div>
+          <div
+            class="card abs"
+            id="doc"
+            style="
+              left: 180px;
+              top: 560px;
+              width: 460px;
+              height: 560px;
+              padding: 40px 40px;
+              transform: rotate(-3deg);
+            "
+          >
+            <div style="text-align: center; font-size: 52px">DEKRET</div>
+            <div
+              style="height: 14px; background: #e3e6ee; border-radius: 7px; margin: 26px 0 18px"
+            ></div>
+            <div
+              style="
+                height: 14px;
+                background: #e3e6ee;
+                border-radius: 7px;
+                margin-bottom: 18px;
+                width: 80%;
+              "
+            ></div>
+            <div
+              style="height: 14px; background: #e3e6ee; border-radius: 7px; margin-bottom: 18px"
+            ></div>
+            <div style="height: 14px; background: #e3e6ee; border-radius: 7px; width: 60%"></div>
+            <svg
+              class="abs"
+              style="left: 20px; top: 300px"
+              width="420"
+              height="220"
+              viewBox="0 0 420 220"
+            >
+              <path
+                id="sig"
+                d="M20,150 L60,40 L90,170 L130,30 L160,180 L200,40 L230,170 L270,30 L300,180 L340,50 L400,120"
+                stroke="#111"
+                stroke-width="22"
+                fill="none"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div
+            class="abs"
+            id="pen"
+            style="
+              left: 520px;
+              top: 300px;
+              width: 120px;
+              height: 820px;
+              transform-origin: 60px 810px;
+              transform: rotate(28deg);
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 120px;
+                height: 620px;
+                background: #23263a;
+                border-radius: 30px 30px 10px 10px;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 120px;
+                width: 120px;
+                height: 70px;
+                background: #ffd23f;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 10px;
+                top: 620px;
+                width: 100px;
+                height: 130px;
+                background: #555;
+                clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 38px;
+                top: 740px;
+                width: 44px;
+                height: 70px;
+                background: #111;
+                border-radius: 0 0 20px 20px;
+              "
+            ></div>
+          </div>
+          <div class="ben trump orange" id="ben9" style="left: 700px; top: 1050px"></div>
+          <div
+            class="card abs"
+            id="counter"
+            style="left: 640px; top: 760px; padding: 16px 30px 6px; font-size: 58px; opacity: 0"
+          >
+            DEKRETE: <span id="cnt">0</span>
+          </div>
+        </div>
+        <div class="clock" data-icon="moon">23:00</div>
+        <div class="stk y" id="s9-k1">Stift: XXL</div>
+      </div>
+
+      <!-- ================= S10 Fazit ================= -->
+      <div class="scene" id="s10">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: #2b1f1a"></div>
+          <div
+            class="card abs"
+            id="v1"
+            style="
+              left: 120px;
+              top: 330px;
+              width: 840px;
+              height: 230px;
+              display: flex;
+              align-items: center;
+              gap: 40px;
+              padding: 0 50px;
+            "
+          >
+            <svg width="110" height="110" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" fill="#ef3b4f" />
+              <path
+                d="M32,32 L68,68 M68,32 L32,68"
+                stroke="#fff"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div style="flex: 1; text-align: center">
+              <div style="font-size: 80px; line-height: 1">Bescheiden?</div>
+              <div style="font-size: 56px; color: #ef3b4f">Nicht wirklich.</div>
+            </div>
+          </div>
+          <div
+            class="card abs"
+            id="v2"
+            style="
+              left: 120px;
+              top: 600px;
+              width: 840px;
+              height: 230px;
+              display: flex;
+              align-items: center;
+              gap: 40px;
+              padding: 0 50px;
+            "
+          >
+            <svg width="110" height="110" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" fill="#2ec27e" />
+              <path
+                d="M28,52 L44,68 L74,34"
+                stroke="#fff"
+                stroke-width="12"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div style="flex: 1; text-align: center">
+              <div style="font-size: 80px; line-height: 1">Laut Ben:</div>
+              <div style="font-size: 56px; color: #2ec27e">alles Fake News.</div>
+            </div>
+          </div>
+          <div
+            class="ben trump orange"
+            id="ben10"
+            style="left: 300px; top: 980px; width: 480px; height: 704px"
+          ></div>
+        </div>
+      </div>
+
+      <!-- ================= S11 Teaser ================= -->
+      <div class="scene" id="s11">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: linear-gradient(#9a6b5a, #4a3046)"></div>
+          <svg
+            class="abs"
+            style="left: 0; top: 1300px"
+            width="1080"
+            height="620"
+            viewBox="0 0 1080 620"
+          >
+            <path d="M0,160 Q300,40 600,140 T1080,100 L1080,620 L0,620Z" fill="#2f3b2a" />
+          </svg>
+          <div
+            class="abs"
+            style="
+              left: 0;
+              right: 0;
+              top: 300px;
+              text-align: center;
+              color: #fff;
+              font-size: 56px;
+              opacity: 0.85;
+            "
+          >
+            Nächstes Mal ist Ben …
+          </div>
+          <div class="reel" style="top: 400px"><div class="reel-strip" id="reel2"></div></div>
+          <div class="reel-ring" style="top: 466px"></div>
+          <div
+            class="abs"
+            id="mystery"
+            style="
+              left: 340px;
+              top: 650px;
+              width: 400px;
+              height: 480px;
+              border-radius: 40px;
+              background: #17131f;
+              border: 10px solid #ffd23f;
+              color: #ffd23f;
+              text-align: center;
+              font-size: 300px;
+              line-height: 480px;
+            "
+          >
+            ?
+          </div>
+          <div class="ben trump orange" id="ben11" style="left: 350px; top: 1120px"></div>
+        </div>
+      </div>
+
+      <!-- ================= S12 Folgen ================= -->
+      <div class="scene" id="s12">
+        <div class="cam">
+          <div class="abs" style="inset: 0; background: linear-gradient(#3a2b45, #22192b)"></div>
+          <div
+            class="abs"
+            id="hearts"
+            data-layout-allow-overlap
+            data-layout-allow-overflow
+            style="inset: 0"
+          ></div>
+          <div class="follow" style="top: 520px">
+            <div class="ava">
+              <div class="ben" style="left: -25px; top: 30px; width: 350px; height: 513px"></div>
+            </div>
+            <div
+              class="abs"
+              id="check"
+              style="
+                left: 50%;
+                top: 250px;
+                width: 100px;
+                height: 100px;
+                margin-left: -50px;
+                border-radius: 50%;
+                background: #ff3b5c;
+                border: 8px solid #fff;
+                opacity: 0;
+              "
+            >
+              <svg viewBox="0 0 100 100" width="84" height="84">
+                <path
+                  d="M26,52 L44,68 L74,34"
+                  stroke="#fff"
+                  stroke-width="12"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h1>Folg Ben</h1>
+            <p>für die nächste Folge</p>
+          </div>
+          <div class="abs" id="hand" style="left: 600px; top: 900px; font-size: 0">
+            <svg width="170" height="210" viewBox="0 0 170 210">
+              <path
+                d="M60,20 Q60,0 76,0 Q92,0 92,20 L92,90 L150,104 Q166,110 164,130 L150,200 L60,200 L18,130 Q10,112 26,108 Q40,106 60,130Z"
+                fill="#fff"
+                stroke="#23263a"
+                stroke-width="8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="abs" style="left: 0; right: 0; bottom: 120px; text-align: center">
+            <span
+              style="
+                background: #ef3b4f;
+                color: #fff;
+                border-radius: 16px;
+                padding: 8px 26px 2px;
+                font-size: 40px;
+              "
+              >SATIRE</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- mid-video follow card -->
+      <div
+        class="card abs"
+        id="midcta"
+        style="
+          left: 330px;
+          top: 500px;
+          width: 420px;
+          height: 420px;
+          background: #23263a;
+          border: 8px solid #3a3f5c;
+          text-align: center;
+          opacity: 0;
+        "
+      >
+        <div
+          style="
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            margin: 36px auto 0;
+            background: #ffe7a3;
+            border: 8px solid #fff;
+            overflow: hidden;
+            position: relative;
+          "
+        >
+          <div class="ben" style="left: -20px; top: 20px; width: 230px; height: 337px"></div>
+        </div>
+        <div
+          style="
+            color: #ff3b5c;
+            font-size: 76px;
+            line-height: 1;
+            margin-top: 18px;
+            -webkit-text-stroke: 6px #fff;
+            paint-order: stroke fill;
+          "
+        >
+          Folg Ben
+        </div>
+        <div style="color: #fff; font-size: 30px; font-weight: 700">für die nächste Folge</div>
+      </div>
+
+      <div id="captions"></div>
+
+      <audio
+        id="vo"
+        src="assets/voiceover.wav"
+        data-start="0"
+        data-duration="50.83"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfx"
+        src="assets/sfx.wav"
+        data-start="0"
+        data-duration="52.46"
+        data-track-index="4"
+        data-volume="0.65"
+      ></audio>
+    </div>
+
+    <script src="assets/timeline.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = window.__benTimeline;
+    </script>
+  </body>
+</html>
