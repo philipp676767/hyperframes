@@ -4,6 +4,7 @@
 //   mouth .m-smile .m-open .m-grin .m-pout .m-flat
 //   hair  .h-base .h-trump .h-bob .h-bald
 //   acc   .acc-chef .acc-cap .acc-glasses .acc-suit .acc-head .acc-pods
+//         .acc-tank .acc-guns .acc-band (gym: set --sleeve to the skin colour)
 // Colours come from CSS variables on the wrapper: --skin --suit --hair --pants
 window.benSVG = function (o = {}) {
   const hair = o.hair || "base";
@@ -22,12 +23,14 @@ window.benSVG = function (o = {}) {
     <ellipse cx="173" cy="416" rx="26" ry="14" fill="#1b1b22"/>
   </g>
   <g class="armL" style="transform-origin:98px 252px">
-    <rect x="66" y="244" width="34" height="104" rx="17" fill="var(--suit)"/>
+    <rect x="66" y="244" width="34" height="104" rx="17" fill="var(--sleeve, var(--suit))"/>
     <circle cx="83" cy="352" r="19" fill="var(--skin)"/>
+    <g class="acc-guns" opacity="${a("guns")}"><circle cx="84" cy="258" r="26" fill="var(--skin)" stroke="#c98a62" stroke-width="5"/><ellipse cx="70" cy="300" rx="30" ry="36" fill="var(--skin)" stroke="#c98a62" stroke-width="5"/><path d="M58,300 Q70,282 84,296" stroke="#c98a62" stroke-width="4" fill="none"/></g>
   </g>
   <g class="armR" style="transform-origin:202px 252px">
-    <rect x="200" y="244" width="34" height="104" rx="17" fill="var(--suit)"/>
+    <rect x="200" y="244" width="34" height="104" rx="17" fill="var(--sleeve, var(--suit))"/>
     <circle cx="217" cy="352" r="19" fill="var(--skin)"/>
+    <g class="acc-guns" opacity="${a("guns")}"><circle cx="216" cy="258" r="26" fill="var(--skin)" stroke="#c98a62" stroke-width="5"/><ellipse cx="230" cy="300" rx="30" ry="36" fill="var(--skin)" stroke="#c98a62" stroke-width="5"/><path d="M242,300 Q230,282 216,296" stroke="#c98a62" stroke-width="4" fill="none"/></g>
   </g>
   <path d="M86,268 Q86,240 114,236 L186,236 Q214,240 214,268 L220,372 Q220,384 208,384 L92,384 Q80,384 80,372 Z" fill="var(--suit)"/>
   <g class="acc-suit" opacity="${a("suit")}">
@@ -116,6 +119,15 @@ window.benSVG = function (o = {}) {
     <rect x="156" y="128" width="64" height="40" rx="14" fill="#111"/>
     <rect x="140" y="138" width="20" height="8" fill="#111"/>
     <path d="M90,136 L108,136" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <g class="acc-tank" opacity="${a("tank")}">
+    <path d="M114,236 L136,236 Q150,268 164,236 L186,236 L186,250 Q150,300 114,250 Z" fill="var(--skin)"/>
+    <path d="M88,262 Q92,240 114,236 L118,262 Z M212,262 Q208,240 186,236 L182,262 Z" fill="var(--skin)"/>
+  </g>
+  <g class="acc-tank" opacity="${a("tank")}"><path d="M108,290 Q128,312 150,296 Q172,312 192,290" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none"/></g>
+  <g class="acc-band" opacity="${a("band")}">
+    <path d="M40,104 Q150,70 260,104 L262,128 Q150,94 38,128 Z" fill="#ef3b4f"/>
+    <path d="M42,112 Q150,80 258,112" stroke="#fff" stroke-width="5" fill="none"/>
   </g>
   <g class="acc-pods" opacity="${a("pods")}">
     <rect x="30" y="146" width="14" height="34" rx="7" fill="#fff" stroke="#c9ced8" stroke-width="3"/>
@@ -222,6 +234,19 @@ Object.assign(window.ICONS, {
   helmet: [
     "#3a86ff",
     '<path d="M18,64 Q18,24 52,24 Q84,24 84,60 L84,66 L18,66Z" fill="#fff"/><path d="M40,32 L40,52 M56,28 L56,52" stroke="#3a86ff" stroke-width="5" stroke-linecap="round"/>',
+  ],
+  egg: ["#f4a261", '<ellipse cx="50" cy="54" rx="22" ry="28" fill="#fff"/>'],
+  pizza: [
+    "#e76f51",
+    '<path d="M50,16 L84,78 Q50,90 16,78Z" fill="#fff"/><circle cx="48" cy="50" r="6" fill="#e76f51"/><circle cx="58" cy="68" r="6" fill="#e76f51"/><circle cx="38" cy="70" r="6" fill="#e76f51"/>',
+  ],
+  vape: [
+    "#6c63ff",
+    '<rect x="40" y="30" width="20" height="52" rx="6" fill="#fff"/><rect x="45" y="18" width="10" height="14" rx="3" fill="#fff"/><circle cx="66" cy="22" r="8" fill="#fff" opacity=".7"/><circle cx="78" cy="14" r="6" fill="#fff" opacity=".5"/>',
+  ],
+  shaker: [
+    "#2ec27e",
+    '<path d="M34,30 L66,30 L62,84 L38,84Z" fill="#fff"/><rect x="36" y="18" width="28" height="12" rx="4" fill="#fff"/>',
   ],
 });
 window.iconSVG = function (k, size = 100) {

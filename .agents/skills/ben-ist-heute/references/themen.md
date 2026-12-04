@@ -16,18 +16,18 @@ Status: offen / reserviert / fertig (#Nr). Nach jeder Folge hier und in
 
 ## Vom User genannt (Inspiration)
 
-| Thema               | Status                 |
-| ------------------- | ---------------------- |
-| Feministin          | offen                  |
-| Raucher             | offen                  |
-| Vaper               | offen                  |
-| Gym Bro             | reserviert (Teaser #2) |
-| Gamer               | offen                  |
-| Arbeitszeitbetrüger | offen                  |
-| Linker              | offen                  |
-| Rechter             | offen                  |
-| Shishabar-Besitzer  | offen                  |
-| Aral-Chiller        | offen                  |
+| Thema               | Status      |
+| ------------------- | ----------- |
+| Feministin          | offen       |
+| Raucher             | offen       |
+| Vaper               | offen       |
+| Gym Bro             | fertig (#3) |
+| Gamer               | offen       |
+| Arbeitszeitbetrüger | offen       |
+| Linker              | offen       |
+| Rechter             | offen       |
+| Shishabar-Besitzer  | offen       |
+| Aral-Chiller        | offen       |
 
 ## 20 weitere Themen (mit Gag-Ideen)
 

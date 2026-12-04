@@ -15,5 +15,6 @@ Format (abgeleitet aus den Referenz-TikToks „Lukas ist heute …“, eigene Fi
 | --- | ---------------- | ------------------------ |
 | 1   | Donald Trump     | Haftbefehl               |
 | 2   | E-Scooter-Fahrer | Gym Bro                  |
+| 3   | Gym Bro          | Vaper                    |
 
 **Ab Folge 2 nur Personengruppen / Typen** (keine Einzelpersonen), immer lustig und leicht übertrieben (User, 2026-12-03). Themenliste: `.claude/skills/ben-ist-heute/references/themen.md`. Der Teaser „Haftbefehl“ in #1 passt nicht mehr zur Regel.

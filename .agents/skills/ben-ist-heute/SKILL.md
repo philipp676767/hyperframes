@@ -109,3 +109,5 @@ scene, German audience references (Sylt, Brötchen, Deutsche Bahn …). See
 - Preview tiles: `snap.cjs` names frames `f_<time>.png`; a shell glob sorts `f_0013.png` before `f_0010.6.png`, so pass a fixed time list with one decimal each (e.g. `13.0`) or list the files with `sort -t_ -k2 -g`.
 - Props that fall or slide out (bell, pin) must leave the frame completely (y ≥ 1300) or they stay visible in the corner until the scene ends.
 - `assets/ben.js` has `scooterSVG()` and the `acc-pods` part since #2 (E-Scooter); passengers on one vehicle = extra `.ben` divs with their own outfit classes.
+- Since #3 (Gym Bro) `assets/ben.js` has `acc-tank`, `acc-guns` (biceps inside the arm groups, they rotate with the arms), `acc-band` and `--sleeve` (bare arms: set it to the skin colour); thin legs = `gsap.set(".legs rect", { scaleX: 0.45, transformOrigin: "50% 50%" })`. Lying Ben = `transform: rotate(-90deg)` on the div, arms at `rotation: -90` point up.
+- `.card` is `position: absolute`: never use it for flex children (row of day boxes), give those their own inline card style.
