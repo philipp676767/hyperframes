@@ -6,9 +6,10 @@ description: 'Make the next episode of the German satire TikTok series "Ben ist 
 # Ben ist heute … (TikTok satire series)
 
 One episode = Ben is one role for a day. Talk to the user in German, short
-status lines while working. The finished episode #1 is
-`ben-ist-heute/trump/` — its `index.html` + `assets/timeline.js` show every
-technique; the scaffold copies it as the starting point.
+status lines while working. The scaffold copies episode #2
+`ben-ist-heute/e-scooter/` (`index.html` + `assets/timeline.js` show every
+technique, incl. the current roulette) as the starting point; #1 is
+`ben-ist-heute/trump/`.
 
 Read `ben-ist-heute/SERIE.md` first (episode list, teasers, user feedback).
 
@@ -53,7 +54,8 @@ line if the user pushes, then offer the persona version.
 
 ## Episode shape (~50 s, 10–12 scenes)
 
-1. **Hook (0–2 s)**: "Ben ist heute" + role roulette (title, outfit, sky change every ~0.12 s; icon reel stops on the role icon) → land on the role on its spoken name with flash, icon rain, Ben pops in costume.
+1. **Hook (0–~2.4 s), timed like the reference videos (user, 2026-12-04)**: "Ben ist heute" + role roulette — a **new name every 2 frames (~0.067 s), 15–18 names in ~1.1 s** (outfit + sky change with each, icon reel scrolls), then land on the role on its spoken name with flash, icon rain, Ben pops in costume, and **hold the landing ~1.2 s** (scene 1 starts just before the first spoken line). Measured on the 5 references: land at 0.9–1.1 s, intro ends at 2.1–2.6 s.
+   **Roulette names = comment bait** (user, 2026-12-04): wild, current TikTok names and memes, not tame jobs — e.g. Charlie Kirk, Bonnie Blue, Skibidi Toilet, Tung Tung Sahur, Labubu, Chill Guy, Montana Black, Dieter Bohlen, Elon Musk, 6-7, MrBeast, Aura-Farmer. Too fast to read, so people pause and comment. **Name only**: no costume of the person, no picture, no joke about them (Charlie Kirk: never his death; Bonnie Blue: nothing sexual). Refresh the list each episode with what trends now (`ROLES` in timeline.js; `FINAL` = the role).
 2. **Day in the life**: per scene a clock chip (sun/moon + time), 1–2 stickers (the punchline as a label, e.g. „QUELLE: BEN“, „FRISUR: HÄLT“), one caption sentence at a time with the punchline in yellow. Every gag is **shown**: stamps that slam + shake, counters that run, props that fly, price tags that flip, a camera zoom on the detail. Escalate: each beat a bit more absurd than the last.
 3. **Mid follow card** at ~40 % for ~2 s ("Folg Ben – für die nächste Folge").
 4. **Verdict**: two ✗/✓ cards with a twist line.
@@ -62,14 +64,14 @@ line if the user pushes, then offer the persona version.
 
 Script: ~110–130 words, short sentences, deadpan statements + one quote per
 scene, German audience references (Sylt, Brötchen, Deutsche Bahn …). See
-`references/beispiel-trump-script.txt`.
+`references/beispiel-escooter-script.txt` (and the older `beispiel-trump-script.txt`).
 
 ## Workflow
 
 1. **Topic**: the user's group, or the best open one in `references/themen.md`
    (groups only, no single persons). Check `ben-ist-heute/SERIE.md` for
    duplicates; use the teaser of the last episode if it is a group.
-2. **Scaffold**: `bash .claude/skills/ben-ist-heute/scripts/new-episode.sh <slug> "<Rolle>"`. Until steps 5 and 7 have written `assets/voiceover.wav` and `assets/sfx.wav`, `lint` reports `audio_src_not_found` — expected.
+2. **Scaffold**: `bash .claude/skills/ben-ist-heute/scripts/new-episode.sh <slug> "<Rolle>"` (copies episode #2; rewrite `FINAL`, `ROLES`, scenes). Until steps 5 and 7 have written `assets/voiceover.wav` and `assets/sfx.wav`, `lint` reports `audio_src_not_found` — expected.
 3. **Script** → `script.txt` (one sentence group per line, `*Pointe*` marks
    for the yellow caption words).
 4. **Voice**: `creative_generate_speech` with the script (no `*`, with

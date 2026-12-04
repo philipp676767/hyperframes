@@ -3,7 +3,7 @@
 #   bash .claude/skills/ben-ist-heute/scripts/new-episode.sh <slug> "<Rolle>"
 #   e.g. new-episode.sh haftbefehl "Haftbefehl"
 # Creates ben-ist-heute/<slug>/ with the character (assets/ben.js), GSAP and
-# fonts vendored locally, the reference episode (Trump) as index.html +
+# fonts vendored locally, the reference episode (#2 E-Scooter) as index.html +
 # assets/timeline.js to rewrite, and the voice/sfx scripts.
 set -euo pipefail
 SLUG=${1:?usage: new-episode.sh <slug> "<Rolle>"}
@@ -31,4 +31,4 @@ pkg = json.loads((dest / "package.json").read_text())
 pkg["name"] = f"ben-ist-heute-{slug}"
 (dest / "package.json").write_text(json.dumps(pkg, indent=2) + "\n")
 EOF
-echo "created $DEST — the Trump episode is the starting point: rewrite script.txt, CAPS/SC/scenes in assets/timeline.js and the scene markup in index.html"
+echo "created $DEST — episode #2 (E-Scooter) is the starting point: rewrite script.txt, CAPS/SC/scenes in assets/timeline.js and the scene markup in index.html"

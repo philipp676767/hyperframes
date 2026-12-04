@@ -5,7 +5,7 @@ Neue Folgen baut der Skill `ben-ist-heute` (`.claude/skills/ben-ist-heute/`).
 Format (abgeleitet aus den Referenz-TikToks „Lukas ist heute …“, eigene Figur & eigener Look):
 
 - 9:16, 1080×1920, ~60–65 s, Flat-Vector-Cartoon, Figur **Ben** (SVG, `trump/assets/ben.js`, Teile per Timeline umschaltbar).
-- Hook 0–2 s: „Ben ist heute“ + Rollen-Roulette (Titel, Outfit, Himmel wechseln, Icon-Leiste stoppt) → Landung mit Icon-Regen.
+- Hook 0–~2,4 s wie in den Beispielen (User, 2026-12-04): „Ben ist heute“ + Rollen-Roulette, **alle 2 Frames ein neuer Name, 15–18 Namen in ~1,1 s**, dann Landung mit Icon-Regen, ~1,2 s halten. Roulette-Namen = verrückte TikTok-Namen/Memes (Charlie Kirk, Bonnie Blue, Skibidi Toilet, Labubu …) als Kommentar-Köder, nur der Name.
 - Tagesablauf: pro Szene Uhrzeit-Chip, 1–2 Sticker-Pointen, Satz-Untertitel (Pointe gelb), Gag wird **gezeigt** (Stempel, Zahlen, Requisiten).
 - Mittendrin kurze „Folg Ben“-Karte (~40 %), Ende: Fazit-Karten ✓/✗ → „Nächstes Mal ist Ben: X!“ (Mystery-Karte) → „Folg Ben“-Endkarte + SATIRE-Label.
 - Stimme: ElevenLabs Jan (`keqaIOtp0ePlmN5jgQfy`, eleven_v3), trocken/deadpan. **Tempo wie die Referenzvideos** (~3,5 Silben/s): Pausen auf ~0,25 s gekürzt, **×1,15** (`scripts/tighten.py`; 2026-12-03 erst ×1,28, dann auf Wunsch etwas langsamer). Stimme auf −14 LUFS, Soundeffekte Lautstärke 0,65. Alle Timings laufen über `T()` (assets/cuts.js), Länge = letztes Wort + 1,6 s.

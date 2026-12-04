@@ -202,16 +202,16 @@ def cash():
 
 # --- cues ---
 LAND = T(1.368)
-for t in [0, 0.1, 0.2, 0.3, 0.42, 0.55, 0.69]:
-    add(tick(), t * LAND / 0.69 * 0.8, 0.9)
-for k, t in enumerate(np.linspace(0.02, LAND - 0.05, 12)):
-    add(tick(), t, 0.35)
+# one tick per roulette name (every 2 frames, like timeline.js)
+STEP = 2 / 30
+for k in range(min(18, int(LAND / STEP))):
+    add(tick(), k * STEP, 0.8)
 add(boom(), LAND, 0.9)
 add(sparkle(), LAND + 0.05, 0.6)
 add(whoosh(0.5, 300, 3000), LAND, 0.5)
 add(motor(1.0), LAND + 0.1, 0.6)
 
-scenes = [T(2.9), T(9.22), T(17.29), T(20.95), T(29.7), T(34.9), T(41.8), T(48.9), T(53.6), T(59.2), T(62.5)]
+scenes = [T(3.2), T(9.22), T(17.29), T(20.95), T(29.7), T(34.9), T(41.8), T(48.9), T(53.6), T(59.2), T(62.5)]
 for t in scenes:
     add(whoosh(), t - 0.12, 0.5)
 

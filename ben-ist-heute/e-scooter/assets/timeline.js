@@ -73,7 +73,7 @@
   const buildReel = (id, target, at) => {
     const strip = $(id);
     for (let i = 0; i < 30; i++) {
-      const k = i === at ? target : KEYS[(i * 5 + 3) % KEYS.length];
+      const k = i === at ? target : KEYS[(i * 4 + 3) % KEYS.length];
       strip.insertAdjacentHTML(
         "beforeend",
         `<div style="width:108px;height:108px">${iconSVG(k, 108)}</div>`,
@@ -197,8 +197,8 @@
   });
 
   const SC = [
-    ["#s0", 0, T(2.9)],
-    ["#s1", T(2.9), T(9.22)],
+    ["#s0", 0, T(3.2)],
+    ["#s1", T(3.2), T(9.22)],
     ["#s2", T(9.22), T(17.29)],
     ["#s3", T(17.29), T(20.95)],
     ["#s4", T(20.95), T(29.7)],
@@ -279,40 +279,72 @@
   };
 
   // ===== S0 intro: role roulette =====
+  // Like the reference videos: a new name every 2 frames (~0.067 s), 15-18
+  // names in ~1.1 s, then land on the role. Wild TikTok names on purpose —
+  // nobody can read them all, people pause and comment ("Ben ist heute X!").
+  // Names only: no costume of the person, no joke about them.
   const ROLES = [
-    ["Bäcker.", "#f5f5f5", ["chef"], ["#ffb36b", "#ffe0a8"]],
-    ["Influencer.", "#ff6fae", ["glasses"], ["#ff7eb3", "#ffd0e4"]],
-    ["Fußballprofi.", "#2f80ed", [], ["#56ccf2", "#c9f0ff"]],
-    ["Pilot.", "#2b3a67", ["cap"], ["#6a8dff", "#d0dcff"]],
-    ["Rapper.", "#2a2a2a", ["cap", "glasses"], ["#7e57c2", "#c5b3e6"]],
-    ["Lehrer.", "#8d6e63", [], ["#7cb342", "#dcedc8"]],
-    ["Gamer.", "#43a047", ["head"], ["#26a69a", "#b2dfdb"]],
+    "Charlie Kirk.",
+    "Bonnie Blue.",
+    "Skibidi Toilet.",
+    "Tung Tung Sahur.",
+    "Sigma.",
+    "Labubu.",
+    "Montana Black.",
+    "Chill Guy.",
+    "NPC.",
+    "Ballerina Cappuccina.",
+    "Dieter Bohlen.",
+    "Aura-Farmer.",
+    "Elon Musk.",
+    "6-7.",
+    "MrBeast.",
+    "Knossi.",
+    "Alpha-Mann.",
+    "Influencer.",
   ];
+  // outfit + sky per flash, cycled
+  const LOOKS = [
+    ["#e63946", ["cap"], ["#ff6b6b", "#ffd0d0"]],
+    ["#ff6fae", ["glasses"], ["#ff7eb3", "#ffd0e4"]],
+    ["#2f80ed", [], ["#56ccf2", "#c9f0ff"]],
+    ["#2b2a2a", ["cap", "glasses"], ["#7e57c2", "#c5b3e6"]],
+    ["#43a047", ["head"], ["#26a69a", "#b2dfdb"]],
+    ["#f5f5f5", ["chef"], ["#ffb36b", "#ffe0a8"]],
+    ["#2b3a67", ["glasses"], ["#4a5a8a", "#aab6d8"]],
+    ["#8d6e63", [], ["#7cb342", "#dcedc8"]],
+    ["#ffb703", ["cap"], ["#f4a261", "#ffe3b8"]],
+  ];
+  const FINAL = "E-Scooter-Fahrer.";
   const roles = $("#roles");
-  ROLES.concat([["E-Scooter-Fahrer."]]).forEach((r, i) =>
+  const fs = (txt) => Math.min(124, Math.floor(1750 / txt.length));
+  ROLES.concat([FINAL]).forEach((r, i) =>
     roles.insertAdjacentHTML(
       "beforeend",
-      `<div class="abs role" id="role${i}" style="left:0;right:0;top:0;opacity:0${i === 7 ? ";font-size:104px" : ""}">${r[0]}</div>`,
+      `<div class="abs role" id="role${i}" style="left:0;right:0;top:0;opacity:0;font-size:${fs(r)}px;white-space:nowrap">${r}</div>`,
     ),
   );
   const ACC = ["chef", "glasses", "cap", "head"];
   const LAND = T(1.368);
-  const rt = [0, 0.12, 0.24, 0.37, 0.5, 0.64, 0.8].map((f) => +(f * LAND).toFixed(3));
-  tl.fromTo("#reel", { x: reelX(2) }, { x: reelX(22), duration: LAND, ease: "power3.out" }, 0);
-  ROLES.forEach((r, i) => {
-    const t = rt[i];
+  const STEP = 2 / 30;
+  const NR = Math.min(ROLES.length, Math.floor(LAND / STEP));
+  const rt = Array.from({ length: NR }, (_, i) => +(i * STEP).toFixed(3));
+  tl.fromTo("#reel", { x: reelX(2) }, { x: reelX(22), duration: LAND, ease: "power2.out" }, 0);
+  rt.forEach((t, i) => {
+    const [suit, acc, sky] = LOOKS[i % LOOKS.length];
     tl.set(".role", { opacity: 0 }, t);
     tl.set("#role" + i, { opacity: 1 }, t);
-    tl.set("#ben0", { "--suit": r[1], "--cap": r[1] === "#2b3a67" ? "#2b3a67" : "#e63946" }, t);
-    ACC.forEach((a) => tl.set(`#ben0 .acc-${a}`, { opacity: r[2].includes(a) ? 1 : 0 }, t));
-    tl.set("#s0-sky", { background: `linear-gradient(${r[3][0]},${r[3][1]})` }, t);
-    tl.fromTo("#ben0", { scale: 0.94 }, { scale: 1, duration: 0.08 }, t);
+    tl.set("#ben0", { "--suit": suit, "--cap": suit === "#e63946" ? "#23263a" : "#e63946" }, t);
+    ACC.forEach((a) => tl.set(`#ben0 .acc-${a}`, { opacity: acc.includes(a) ? 1 : 0 }, t));
+    tl.set("#s0-sky", { background: `linear-gradient(${sky[0]},${sky[1]})` }, t);
+    tl.fromTo("#ben0", { scale: 0.95 }, { scale: 1, duration: 0.06 }, t);
   });
+  const FI = "#role" + ROLES.length;
   // land on E-Scooter-Fahrer
   tl.set(".role", { opacity: 0 }, LAND);
-  tl.set("#role7", { opacity: 1 }, LAND);
+  tl.set(FI, { opacity: 1 }, LAND);
   tl.fromTo(
-    "#role7",
+    FI,
     { scale: 1.4 },
     { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false },
     LAND,
@@ -350,7 +382,7 @@
   });
 
   // ===== S1 07:00 river =====
-  const s1 = T(2.9);
+  const s1 = T(3.2);
   face("#ben1", s1, "open", "smile");
   tl.to("#s1-sun", { top: 250, duration: 4, ease: "none" }, s1);
   gsap.set(["#sw1", "#sw2", "#sw3"], { y: 260 });

@@ -1,4 +1,4 @@
-# Synthesized sound-effect track for "Ben ist heute Donald Trump" (no samples).
+# Synthesized sound-effect track for "Ben ist heute E-Scooter-Fahrer" (no samples).
 #   python3 -I scripts/sfx.py  -> assets/sfx.wav (48 kHz mono, 65 s)
 # Cue times mirror assets/timeline.js: spoken times go through the same
 # pause-cut + speed warp (scripts/cuts.json from scripts/tighten.py).
@@ -166,80 +166,137 @@ def scribble(d):
     return x * am * 0.3
 
 
+def bell_broken():
+    # a dull, detuned "klonk" instead of a ring
+    d = 0.4
+    t = tt(d)
+    y = np.sin(2 * np.pi * 310 * t) + 0.6 * np.sin(2 * np.pi * 437 * t)
+    return y * env(len(t), 0.001, 0.05) * 0.6
+
+
+def motor(d):
+    # electric scooter whine
+    t = tt(d)
+    f = 620 + 40 * np.sin(2 * np.pi * 3 * t)
+    y = sine(f, d) * 0.25 + sine(f * 2, d) * 0.1
+    e = np.minimum(1, np.linspace(0, d / 0.3, len(t))) * np.minimum(1, np.linspace(d / 0.3, 0, len(t)))
+    return y * e
+
+
+def splash():
+    d = 0.7
+    n = int(SR * d)
+    return lp(rng.standard_normal(n), np.linspace(4000, 600, n)) * env(n, 0.003, 0.18) * 1.6
+
+
+def scrape(d):
+    n = int(SR * d)
+    x = hp(rng.standard_normal(n), 3500)
+    am = 0.6 + 0.4 * np.abs(np.sin(np.linspace(0, np.pi * 20, n)))
+    return x * am * 0.5
+
+
+def cash():
+    return ding(2093, 0.6) * 0.7 + np.concatenate([np.zeros(int(SR * 0.08)), ding(2637, 0.52)])[: int(SR * 0.6)]
+
+
 # --- cues ---
-LAND = T(1.03)
-for t in [0, 0.1, 0.2, 0.3, 0.42, 0.55, 0.69]:
-    add(tick(), t, 0.9)
-for k, t in enumerate(np.linspace(0.02, LAND - 0.05, 12)):
-    add(tick(), t, 0.35)
+LAND = T(1.368)
+# one tick per roulette name (every 2 frames, like timeline.js)
+STEP = 2 / 30
+for k in range(min(18, int(LAND / STEP))):
+    add(tick(), k * STEP, 0.8)
 add(boom(), LAND, 0.9)
 add(sparkle(), LAND + 0.05, 0.6)
-add(whoosh(0.8, 300, 2500), LAND + 0.1, 0.35)
+add(whoosh(0.5, 300, 3000), LAND, 0.5)
+add(motor(1.0), LAND + 0.1, 0.6)
 
-scenes = [T(2.55), T(9.3), T(14.1), T(20.5), T(29.15), T(38.0), T(46.2), T(54.0), T(59.38), T(65.12), T(70.38), T(73.62)]
+scenes = [T(3.2), T(9.22), T(17.29), T(20.95), T(29.7), T(34.9), T(41.8), T(48.9), T(53.6), T(59.2), T(62.5)]
 for t in scenes:
     add(whoosh(), t - 0.12, 0.5)
 
-stickers = [T(2.7), T(8.29), T(10.43), T(12.16), T(14.18), T(18.02), T(23.0), T(28.26), T(29.25), T(32.46), T(37.0), T(38.1), T(46.3), T(52.2), T(54.1), T(62.72)]
+stickers = [T(4.26), T(8.16), T(9.4), T(15.3), T(18.0), T(20.1), T(23.2), T(25.107), T(30.865), T(34.0), T(38.4), T(40.6), T(44.8), T(48.2), T(51.6), T(52.455)]
 for t in stickers:
     add(pop(), t, 0.55)
-add(alarm(), T(2.7), 0.6)
-add(pop(), T(4.15), 0.5)
-add(whoosh(0.3, 600, 4000), T(4.1), 0.4)
-pa, pb = T(5.97), T(7.0)
-for i in range(20):
-    add(tick(), pa + (pb - pa) * i / 20, 0.5)
-add(ding(1760, 0.6), T(8.29), 0.6)
-add(hiss(0.9), T(10.43), 0.8)
-add(hiss(1.2), T(12.3), 1.0)
-add(boom(), T(12.4), 0.35)
-add(wind(T(20.5) - T(14.1)), T(14.1), 0.55)
-add(whoosh(0.5, 200, 1500), T(16.77), 0.6)
-add(ding(2400, 0.5), T(18.3), 0.4)
-add(pop(), T(20.6), 0.5)
-add(thud(), T(24.95) + 0.18, 1.0)
-for i in range(8):
-    add(coin(), T(27.11) + i * 0.06, 0.35)
-add(ding(1046, 0.6), T(28.26), 0.3)
-add(pop(), T(31.0), 0.5)
-add(whoosh(0.18, 800, 5000), T(33.5), 0.7)
-add(tick(), T(33.62), 1.2)
-add(whoosh(0.3, 300, 900), T(35.9), 0.5)
-add(thud(), T(36.25), 0.35)
-add(ding(1568, 1.0), T(36.86), 0.6)
-add(sparkle(), T(36.9), 0.4)
-for d in [0.15, 0.55, 0.8, 1.3]:
-    add(shutter(), T(38.0) + d, 0.9)
-add(pop(), T(41.6), 0.45)
-add(thud(), T(45.05) + 0.18, 1.0)
-add(boom(), T(45.05) + 0.18, 0.5)
-add(pop(), T(47.3), 0.5)
-add(buzzer(), T(50.1), 0.6)
-add(whoosh(0.5, 300, 2500), T(50.94), 0.6)
-add(thud(), T(53.08) + 0.18, 0.9)
-add(sparkle(), T(53.3), 0.4)
-add(ding(2093, 0.7), T(55.74), 0.4)
-add(whoosh(0.4, 500, 3000), T(55.74), 0.4)
-for i in range(5):
-    add(ding(1318 + 160 * i, 0.5), T(57.2) + i * 0.12, 0.35)
-ca, cb = T(61.0), T(62.64)
-for n in range(40):
-    add(tick(), ca + (cb - ca) * n / 40, 0.4)
-add(whoosh(0.4, 200, 1200), T(62.72), 0.7)
-add(thud(), T(62.72) + 0.38, 0.6)
-add(scribble(T(64.9) - T(62.72) - 0.4), T(62.72) + 0.4, 1.0)
-add(whoosh(0.35, 400, 2500), T(65.2), 0.5)
-add(thud(), T(65.5), 0.3)
-add(whoosh(0.35, 400, 2500), T(67.5), 0.5)
-add(ding(1760, 0.5), T(67.8), 0.35)
-for k, t in enumerate(np.cumsum(np.linspace(0.05, 0.22, 14)) + T(70.38)):
-    if t < T(72.05):
+# S1 river
+add(pop(), T(5.177), 0.5)
+add(splash(), T(7.52), 0.8)
+for i in range(6):
+    add(pop(), T(7.6) + i * 0.13, 0.15)
+add(splash(), T(7.9) + 0.8, 0.5)
+add(splash(), T(8.16), 0.6)
+add(splash(), T(8.16) + 0.15, 0.5)
+# S2 sidewalk
+add(whoosh(0.3, 300, 1200), T(12.32), 0.6)
+add(thud(), T(12.32) + 0.4, 0.7)
+add(whoosh(0.6, 200, 900), T(13.69), 0.4)
+add(thud(), T(13.69) + 0.7, 0.5)
+add(pop(), T(14.45), 0.6)
+add(whoosh(0.3, 500, 2500), T(15.3), 0.4)
+add(thud(), T(16.24) + 0.18, 1.0)
+add(boom(), T(16.24) + 0.18, 0.4)
+# S3 helmet
+add(pop(), T(17.33), 0.5)
+add(ding(2400, 0.4), T(19.05), 0.35)
+add(whoosh(0.6, 400, 3000), T(19.4), 0.6)
+add(ding(1568, 0.6), T(20.0), 0.5)
+# S4 ride
+add(motor(T(29.7) - T(21.9)), T(21.9), 0.5)
+add(whoosh(0.35, 1500, 300), T(22.8), 0.5)
+add(thud(), T(22.8) + 0.35, 0.8)
+add(pop(), T(25.6), 0.5)
+add(bell_broken(), T(25.15), 1.0)
+add(bell_broken(), T(25.98), 1.0)
+add(whoosh(0.5, 2000, 300), T(26.2), 0.4)
+add(thud(), T(26.75), 0.5)
+add(boom(), T(28.47), 0.7)
+add(whoosh(0.6, 500, 3500), T(28.5), 0.5)
+# S5 bakery
+add(motor(0.8), T(29.7), 0.5)
+add(scrape(0.3), T(29.7) + 0.55, 0.5)
+add(pop(), T(30.055), 0.5)
+add(whoosh(0.4, 300, 2000), T(32.405), 0.5)
+pa, pb = T(33.245), T(34.0)
+for n in range(30):
+    add(tick(), pa + (pb - pa) * n / 30, 0.5)
+add(cash(), T(34.0), 0.7)
+add(thud(), T(34.0), 0.5)
+# S6 bridge
+add(motor(T(39.225) - T(34.9)), T(34.9), 0.35)
+add(pop(), T(37.152), 0.5)
+for i in range(6):
+    add(tick(), T(37.4) + (T(38.4) - T(37.4)) * i / 5, 0.8)
+add(alarm(), T(38.4) + 0.1, 0.6)
+add(buzzer(), T(39.225) - 0.2, 0.4)
+for i in range(4):
+    add(thud(), T(39.6) + i * 0.45, 0.25)
+add(whoosh(0.8, 600, 1400), T(40.3), 0.25)
+# S7 Ordnungsamt
+add(scribble(1.2), T(43.305), 0.8)
+add(thud(), T(44.8), 0.6)
+add(sparkle(), T(47.6), 0.6)
+add(whoosh(0.6, 300, 2000), T(47.6), 0.4)
+# S8 night, three on one
+add(motor(T(53.6) - T(48.9)), T(48.9), 0.45)
+add(whoosh(0.35, 1500, 300), T(51.5), 0.5)
+add(thud(), T(51.5) + 0.35, 1.0)
+add(scrape(T(53.6) - T(51.5) - 0.4), T(51.5) + 0.4, 0.6)
+add(whoosh(0.25, 800, 4000), T(52.455) + 0.35, 0.5)
+# S9 verdict
+add(whoosh(0.35, 400, 2500), T(53.7), 0.5)
+add(ding(1760, 0.5), T(54.0), 0.35)
+add(whoosh(0.35, 400, 2500), T(55.645), 0.5)
+add(buzzer(), T(55.9), 0.4)
+# S10 teaser
+for k, t in enumerate(np.cumsum(np.linspace(0.05, 0.22, 14)) + T(59.2)):
+    if t < T(61.072):
         add(tick(), t, 0.8)
-add(boom(), T(72.05), 0.7)
-add(pop(), T(73.62), 0.5)
-add(tick(), T(73.62) + 0.85, 1.5)
-add(pop(), T(73.62) + 0.95, 0.7)
-add(sparkle(), T(73.62) + 1.0, 0.5)
+add(boom(), T(61.072), 0.7)
+# S11 follow
+add(pop(), T(62.5), 0.5)
+add(tick(), T(62.5) + 0.85, 1.5)
+add(pop(), T(62.5) + 0.95, 0.7)
+add(sparkle(), T(62.5) + 1.0, 0.5)
 
 out = np.tanh(out * 0.9)
 out = out / max(1e-6, np.max(np.abs(out))) * 0.7

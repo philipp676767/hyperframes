@@ -1,4 +1,4 @@
-// "Ben ist heute Donald Trump." — master timeline.
+// "Ben ist heute E-Scooter-Fahrer." — master timeline.
 // Every spoken time from the ElevenLabs alignment (orig seconds) goes
 // through T(): pause cuts + speed-up from scripts/tighten.py.
 (function () {
@@ -27,13 +27,19 @@
   };
 
   // ---------- build the characters ----------
+  const OUTFIT = {
+    kumpel: { hair: "bob", acc: ["cap"] },
+    third: { hair: "base", acc: ["glasses"] },
+    officer: { hair: "bald", acc: ["cap"] },
+  };
   $$(".ben").forEach((el) => {
-    const trump = el.classList.contains("trump");
-    if (el.id === "rep6") el.innerHTML = benSVG({ hair: "bob", acc: ["x"] });
-    else el.innerHTML = benSVG({ hair: trump ? "trump" : "base", acc: trump ? ["suit"] : [] });
+    const k = Object.keys(OUTFIT).find((c) => el.classList.contains(c));
+    el.innerHTML = benSVG(k ? OUTFIT[k] : { hair: "base", acc: ["pods"] });
   });
   // Ben in S0 starts as the plain base outfit, the roulette dresses him
   $("#ben0").innerHTML = benSVG({ hair: "base", acc: [] });
+  $$(".scoot").forEach((el) => (el.innerHTML = scooterSVG({ color: el.dataset.color })));
+  $("#mkicon").innerHTML = iconSVG("scooter", 86);
 
   // clock icons
   const SUN =
@@ -45,11 +51,6 @@
       (c.innerHTML =
         (c.dataset.icon === "moon" ? MOON : SUN) + "<span>" + c.textContent + "</span>"),
   );
-
-  // tan bottles
-  $$(".tan").forEach((b) => {
-    b.innerHTML = `<svg viewBox="0 0 170 330" width="100%" height="100%"><rect x="60" y="0" width="50" height="40" rx="8" fill="#23263a"/><rect x="74" y="-14" width="22" height="20" fill="#555"/><rect x="20" y="36" width="130" height="290" rx="34" fill="#ff8c1a" stroke="#23263a" stroke-width="8"/><rect x="30" y="120" width="110" height="110" rx="12" fill="#fff"/><text x="85" y="166" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="30" fill="#23263a">SELBST</text><text x="85" y="200" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="26" fill="#ff8c1a">BRÄUNER</text></svg>`;
-  });
 
   // reels
   const KEYS = [
@@ -66,70 +67,62 @@
     "burger",
     "golf",
     "crown",
+    "bolt",
+    "helmet",
   ];
   const buildReel = (id, target, at) => {
     const strip = $(id);
     for (let i = 0; i < 30; i++) {
-      const k = i === at ? target : KEYS[(i * 5 + 3) % KEYS.length];
+      const k = i === at ? target : KEYS[(i * 4 + 3) % KEYS.length];
       strip.insertAdjacentHTML(
         "beforeend",
         `<div style="width:108px;height:108px">${iconSVG(k, 108)}</div>`,
       );
     }
-    return strip;
   };
-  buildReel("#reel", "tie", 22);
-  buildReel("#reel2", "mic", 20);
+  buildReel("#reel", "scooter", 22);
+  buildReel("#reel2", "dumbbell", 20);
   const reelX = (k) => 486 - 130 * k;
 
-  // icon rain (intro) and other particles
+  // particles
   const rain = $("#rain");
-  const RAINK = ["tie", "burger", "golf", "crown", "tie", "star"];
-  for (let i = 0; i < 28; i++) {
+  const RAINK = ["scooter", "bolt", "scooter", "helmet", "scooter", "star"];
+  for (let i = 0; i < 28; i++)
     rain.insertAdjacentHTML(
       "beforeend",
       `<div class="abs drop" style="left:${Math.round(rnd() * 980)}px;top:-160px">${iconSVG(RAINK[i % RAINK.length], 70 + Math.round(rnd() * 60))}</div>`,
     );
-  }
-  const mist = $("#mist");
-  for (let i = 0; i < 70; i++) {
-    const s = 18 + Math.round(rnd() * 46);
-    mist.insertAdjacentHTML(
+  const bub = $("#bubbles");
+  for (let i = 0; i < 16; i++) {
+    const s = 16 + Math.round(rnd() * 26);
+    bub.insertAdjacentHTML(
       "beforeend",
-      `<div class="abs puff" style="width:${s}px;height:${s}px;border-radius:50%;background:rgba(255,${120 + Math.round(rnd() * 60)},30,.55);left:0;top:0;opacity:0"></div>`,
+      `<div class="abs bub" style="left:${[520, 160, 760][i % 3] + Math.round(rnd() * 120)}px;top:1110px;width:${s}px;height:${s}px;border-radius:50%;border:5px solid #cfe9ff;opacity:0"></div>`,
     );
   }
-  const leaves = $("#leaves");
-  for (let i = 0; i < 22; i++) {
-    leaves.insertAdjacentHTML(
-      "beforeend",
-      `<div class="abs leaf" style="left:-80px;top:${300 + Math.round(rnd() * 1200)}px;width:44px;height:24px;border-radius:0 30px;background:${rnd() > 0.5 ? "#7cb342" : "#c0a030"}"></div>`,
-    );
-  }
-  const wind = $("#wind");
-  for (let i = 0; i < 14; i++) {
-    wind.insertAdjacentHTML(
-      "beforeend",
-      `<div class="abs gust" style="left:-400px;top:${260 + Math.round(rnd() * 1300)}px;width:${220 + Math.round(rnd() * 220)}px;height:10px;border-radius:5px;background:rgba(255,255,255,.55)"></div>`,
-    );
-  }
-  const coins = $("#coins");
-  for (let i = 0; i < 8; i++)
-    coins.insertAdjacentHTML(
-      "beforeend",
-      `<div class="abs coin" style="left:780px;top:1380px;width:60px;height:60px;border-radius:50%;background:#ffd23f;border:6px solid #c99a1d;opacity:0"></div>`,
-    );
-  const stars = $("#stars");
-  for (let i = 0; i < 5; i++)
-    stars.insertAdjacentHTML(
-      "beforeend",
-      `<svg class="star" viewBox="0 0 100 100" width="140" height="140"><path d="M50,6 L62,36 L95,38 L70,59 L78,92 L50,74 L22,92 L30,59 L5,38 L38,36Z" fill="#ffd23f" stroke="#c99a1d" stroke-width="5"/></svg>`,
-    );
-  const pile = $("#pile");
+  const dust = $("#dust2");
   for (let i = 0; i < 12; i++)
-    pile.insertAdjacentHTML(
+    dust.insertAdjacentHTML(
       "beforeend",
-      `<div class="abs sheet" style="left:${Math.round(rnd() * 16)}px;top:${-20 * (i + 1)}px;width:260px;height:20px;background:#fff;border:3px solid #ccd;border-radius:3px;opacity:0"></div>`,
+      `<div class="abs dust" style="left:540px;top:1380px;width:60px;height:60px;border-radius:50%;background:rgba(160,150,140,.7);opacity:0"></div>`,
+    );
+  const sweat = $("#sweat6");
+  for (let i = 0; i < 6; i++)
+    sweat.insertAdjacentHTML(
+      "beforeend",
+      `<div class="abs drip" style="left:${Math.round(rnd() * 220)}px;top:${Math.round(rnd() * 60)}px;width:22px;height:32px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7cc7ff;opacity:0"></div>`,
+    );
+  const stars8 = $("#stars8");
+  for (let i = 0; i < 26; i++)
+    stars8.insertAdjacentHTML(
+      "beforeend",
+      `<div class="abs" style="left:${Math.round(rnd() * 1060)}px;top:${Math.round(rnd() * 760)}px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:${(0.4 + rnd() * 0.6).toFixed(2)}"></div>`,
+    );
+  const sparks = $("#sparks8");
+  for (let i = 0; i < 18; i++)
+    sparks.insertAdjacentHTML(
+      "beforeend",
+      `<div class="abs spark" style="left:0;top:0;width:14px;height:14px;border-radius:50%;background:${rnd() > 0.5 ? "#ffd23f" : "#ff8c1a"};opacity:0"></div>`,
     );
   const hearts = $("#hearts");
   for (let i = 0; i < 18; i++)
@@ -138,52 +131,39 @@
       `<div class="abs heart" style="left:${60 + Math.round(rnd() * 940)}px;top:1900px;font-size:${50 + Math.round(rnd() * 60)}px;color:#ff3b5c;opacity:.8">♥</div>`,
     );
 
-  // post text as single letters
-  const POST = "ICH BIN DER BESTE!!!";
-  $("#post").innerHTML = POST.split(" ")
-    .map(
-      (w) =>
-        `<span style="display:inline-block;white-space:nowrap">${w
-          .split("")
-          .map((c) => `<span class="pc" style="opacity:0">${c}</span>`)
-          .join("")}</span>`,
-    )
-    .join(" ");
-
   // ---------- captions ----------
   const CAPS = [
-    [2.64, 4.0, "Sechs Uhr."],
-    [4.12, 5.6, "Ben postet schon:"],
-    [5.97, 7.3, "*Ich bin der Beste!*"],
-    [8.29, 9.2, "Alle sagen das."],
-    [9.36, 12.05, "Dann Selbstbräuner."],
-    [12.16, 14.0, "*Sehr viel* Selbstbräuner."],
-    [14.18, 16.7, "Draußen tobt ein Orkan."],
-    [16.77, 17.95, "Die Frisur?"],
-    [18.02, 20.45, "*Bewegt sich keinen Millimeter.*"],
-    [20.56, 21.5, "Frühstück."],
-    [21.66, 24.0, "Das Brötchen kommt aus Deutschland."],
-    [24.28, 27.05, "Zoll: *zweihundert Prozent.*"],
-    [27.11, 29.0, "Bezahlt hat's: *Ben.*"],
-    [29.2, 31.9, "Danach: Arbeit."],
-    [31.97, 33.4, "Also Golf."],
-    [33.5, 35.0, "Der Ball geht daneben."],
-    [35.1, 36.8, "Ben kickt ihn rein."],
-    [36.86, 38.0, "*Ein Schlag.*"],
-    [38.06, 40.2, "Pressekonferenz."],
-    [40.24, 43.6, "Ein Reporter fragt: Wie spät ist es?"],
-    [43.66, 46.1, "Ben sagt: *Fake News.*"],
-    [46.26, 48.75, "Ben will Grönland kaufen."],
-    [48.86, 50.85, "Dänemark sagt: Nein."],
-    [50.94, 53.95, "Ben sagt: *Dann halt Sylt.*"],
-    [54.08, 57.1, "Abendessen: Burger mit Pommes."],
-    [57.2, 59.35, "*Fünf Sterne,* sagt Ben."],
-    [59.42, 62.7, "Nachts unterschreibt er noch vierzig Dekrete."],
-    [62.72, 65.1, "Mit dem *dicksten Stift der Welt.*"],
-    [65.16, 66.95, "Bescheiden ist Ben nicht."],
-    [67.08, 70.3, "Aber das ist bestimmt *Fake News.*"],
-    [70.42, 73.6, "Nächstes Mal ist Ben: *Haftbefehl!*"],
-    [73.66, 77.5, "Folg Ben für die nächste Folge."],
+    [3.265, 4.16, "Sieben Uhr."],
+    [4.26, 5.6, "Ben sucht einen Roller."],
+    [5.82, 8, "Der erste liegt im Fluss."],
+    [8.16, 9.04, "*Wie immer.*"],
+    [9.24, 12.08, "Der zweite steht mitten auf dem Gehweg."],
+    [12.32, 13.56, "*Quer.*"],
+    [13.69, 15.12, "Vor dem Kinderwagen."],
+    [15.296, 17.24, "*Perfekt geparkt.*"],
+    [17.328, 17.76, "Helm?"],
+    [17.92, 20.72, "Ben sagt: *Helm ist was für Fußgänger.*"],
+    [21, 22.64, "Ben fährt los."],
+    [22.8, 24.96, "*Zu zweit,* auf einem Roller."],
+    [25.107, 26.48, "Klingel kaputt."],
+    [26.624, 29.28, "Also schreit Ben: *Achtung!*"],
+    [30.055, 32.325, "Zum Bäcker sind es dreihundert Meter."],
+    [32.405, 34.565, "Kosten: *acht Euro neunzig.*"],
+    [34.757, 36.885, "Mittags: die Brücke."],
+    [37.152, 39.045, "Akku: *drei Prozent.*"],
+    [39.225, 40.325, "Ben schiebt."],
+    [40.469, 41.805, "*Bergauf.*"],
+    [41.895, 43.125, "Das Ordnungsamt."],
+    [43.305, 46.085, "Gehweg gefahren: fünfundfünfzig Euro."],
+    [46.265, 48.565, "Ben sagt: *Ich war im Flow.*"],
+    [48.741, 51.325, "Nachts um zwei fährt Ben heim."],
+    [51.418, 52.365, "*Zu dritt.*"],
+    [52.455, 53.445, "*Auf einem Roller.*"],
+    [53.685, 55.365, "Umweltfreundlich ist Ben."],
+    [55.645, 56.725, "Rücksichtsvoll?"],
+    [57.645, 58.645, "*Eher nicht.*"],
+    [59.432, 61.932, "Nächstes Mal ist Ben: *Gym Bro!*"],
+    [62.707, 64.657, "Folg Ben für die nächste Folge."],
   ];
   const capBox = $("#captions");
   CAPS.forEach((c, i) => {
@@ -197,8 +177,9 @@
   // ---------- timeline ----------
   const tl = gsap.timeline({ paused: true });
   gsap.set(".stk, .clock, .follow", { xPercent: -50 });
-  gsap.set(".stk, #phone, #likeNote", { scale: 0 });
-  gsap.set("#strike", { scaleX: 0 });
+  gsap.set("#stamp2", { xPercent: -50 });
+  gsap.set(".stk, #phone5, #bell4, #helm, #q3, #ex2, #flow7", { scale: 0 });
+  gsap.set("#strike8", { scaleX: 0 });
 
   CAPS.forEach((c, i) => {
     const el = "#cap" + i;
@@ -216,19 +197,18 @@
   });
 
   const SC = [
-    ["#s0", 0, T(2.55)],
-    ["#s1", T(2.55), T(9.3)],
-    ["#s2", T(9.3), T(14.1)],
-    ["#s3", T(14.1), T(20.5)],
-    ["#s4", T(20.5), T(29.15)],
-    ["#s5", T(29.15), T(38.0)],
-    ["#s6", T(38.0), T(46.2)],
-    ["#s7", T(46.2), T(54.0)],
-    ["#s8", T(54.0), T(59.38)],
-    ["#s9", T(59.38), T(65.12)],
-    ["#s10", T(65.12), T(70.38)],
-    ["#s11", T(70.38), T(73.62)],
-    ["#s12", T(73.62), END + 0.01],
+    ["#s0", 0, T(3.2)],
+    ["#s1", T(3.2), T(9.22)],
+    ["#s2", T(9.22), T(17.29)],
+    ["#s3", T(17.29), T(20.95)],
+    ["#s4", T(20.95), T(29.7)],
+    ["#s5", T(29.7), T(34.9)],
+    ["#s6", T(34.9), T(41.8)],
+    ["#s7", T(41.8), T(48.9)],
+    ["#s8", T(48.9), T(53.6)],
+    ["#s9", T(53.6), T(59.2)],
+    ["#s10", T(59.2), T(62.5)],
+    ["#s11", T(62.5), END + 0.01],
   ];
   SC.forEach(([id, a, b], i) => {
     tl.set(id, { opacity: 1 }, a);
@@ -285,51 +265,102 @@
       );
   };
 
+  // hands on the handlebar (rider at scooter left + 110)
+  const grip = (sel, rot = -55) =>
+    gsap.set(sel + " .armR", { svgOrigin: "202 252", rotation: rot });
+  ["#ben4", "#ben5", "#ben6", "#ben8"].forEach((b) => grip(b));
+  // passengers hold on to the one in front
+  ["#kumpel4", "#kumpel8", "#third8"].forEach((b) => grip(b, -70));
+  // a scooter ride: bob up and down for the scene
+  const bob = (sel, a, b) => {
+    const n = Math.max(1, Math.floor((b - a) / 0.3));
+    for (let i = 0; i < n; i++)
+      tl.to(sel, { y: i % 2 ? 0 : -6, duration: 0.15, ease: "sine.inOut" }, a + i * 0.3);
+  };
+
   // ===== S0 intro: role roulette =====
+  // Like the reference videos: a new name every 2 frames (~0.067 s), 15-18
+  // names in ~1.1 s, then land on the role. Wild TikTok names on purpose —
+  // nobody can read them all, people pause and comment ("Ben ist heute X!").
+  // Names only: no costume of the person, no joke about them.
   const ROLES = [
-    ["Bäcker.", "#f5f5f5", ["chef"], ["#ffb36b", "#ffe0a8"]],
-    ["Influencer.", "#ff6fae", ["glasses"], ["#ff7eb3", "#ffd0e4"]],
-    ["Fußballprofi.", "#2f80ed", [], ["#56ccf2", "#c9f0ff"]],
-    ["Pilot.", "#2b3a67", ["cap"], ["#6a8dff", "#d0dcff"]],
-    ["Rapper.", "#2a2a2a", ["cap", "glasses"], ["#7e57c2", "#c5b3e6"]],
-    ["Lehrer.", "#8d6e63", [], ["#7cb342", "#dcedc8"]],
-    ["Gamer.", "#43a047", ["head"], ["#26a69a", "#b2dfdb"]],
+    "Charlie Kirk.",
+    "Bonnie Blue.",
+    "Skibidi Toilet.",
+    "Tung Tung Sahur.",
+    "Sigma.",
+    "Labubu.",
+    "Montana Black.",
+    "Chill Guy.",
+    "NPC.",
+    "Ballerina Cappuccina.",
+    "Dieter Bohlen.",
+    "Aura-Farmer.",
+    "Elon Musk.",
+    "6-7.",
+    "MrBeast.",
+    "Knossi.",
+    "Alpha-Mann.",
+    "Influencer.",
   ];
+  // outfit + sky per flash, cycled
+  const LOOKS = [
+    ["#e63946", ["cap"], ["#ff6b6b", "#ffd0d0"]],
+    ["#ff6fae", ["glasses"], ["#ff7eb3", "#ffd0e4"]],
+    ["#2f80ed", [], ["#56ccf2", "#c9f0ff"]],
+    ["#2b2a2a", ["cap", "glasses"], ["#7e57c2", "#c5b3e6"]],
+    ["#43a047", ["head"], ["#26a69a", "#b2dfdb"]],
+    ["#f5f5f5", ["chef"], ["#ffb36b", "#ffe0a8"]],
+    ["#2b3a67", ["glasses"], ["#4a5a8a", "#aab6d8"]],
+    ["#8d6e63", [], ["#7cb342", "#dcedc8"]],
+    ["#ffb703", ["cap"], ["#f4a261", "#ffe3b8"]],
+  ];
+  const FINAL = "E-Scooter-Fahrer.";
   const roles = $("#roles");
-  ROLES.concat([["Donald Trump."]]).forEach((r, i) =>
+  const fs = (txt) => Math.min(124, Math.floor(1750 / txt.length));
+  ROLES.concat([FINAL]).forEach((r, i) =>
     roles.insertAdjacentHTML(
       "beforeend",
-      `<div class="abs role" id="role${i}" style="left:0;right:0;top:0;opacity:0">${r[0]}</div>`,
+      `<div class="abs role" id="role${i}" style="left:0;right:0;top:0;opacity:0;font-size:${fs(r)}px;white-space:nowrap">${r}</div>`,
     ),
   );
   const ACC = ["chef", "glasses", "cap", "head"];
-  const LAND = T(1.03);
-  const rt = [0, 0.12, 0.24, 0.37, 0.5, 0.64, 0.8].map((f) => +(f * LAND).toFixed(3));
-  tl.fromTo("#reel", { x: reelX(2) }, { x: reelX(22), duration: LAND, ease: "power3.out" }, 0);
-  ROLES.forEach((r, i) => {
-    const t = rt[i];
+  const LAND = T(1.368);
+  const STEP = 2 / 30;
+  const NR = Math.min(ROLES.length, Math.floor(LAND / STEP));
+  const rt = Array.from({ length: NR }, (_, i) => +(i * STEP).toFixed(3));
+  tl.fromTo("#reel", { x: reelX(2) }, { x: reelX(22), duration: LAND, ease: "power2.out" }, 0);
+  rt.forEach((t, i) => {
+    const [suit, acc, sky] = LOOKS[i % LOOKS.length];
     tl.set(".role", { opacity: 0 }, t);
     tl.set("#role" + i, { opacity: 1 }, t);
-    tl.set("#ben0", { "--suit": r[1], "--cap": r[1] === "#2b3a67" ? "#2b3a67" : "#e63946" }, t);
-    ACC.forEach((a) => tl.set(`#ben0 .acc-${a}`, { opacity: r[2].includes(a) ? 1 : 0 }, t));
-    tl.set("#s0-sky", { background: `linear-gradient(${r[3][0]},${r[3][1]})` }, t);
-    tl.fromTo("#ben0", { scale: 0.94 }, { scale: 1, duration: 0.08 }, t);
+    tl.set("#ben0", { "--suit": suit, "--cap": suit === "#e63946" ? "#23263a" : "#e63946" }, t);
+    ACC.forEach((a) => tl.set(`#ben0 .acc-${a}`, { opacity: acc.includes(a) ? 1 : 0 }, t));
+    tl.set("#s0-sky", { background: `linear-gradient(${sky[0]},${sky[1]})` }, t);
+    tl.fromTo("#ben0", { scale: 0.95 }, { scale: 1, duration: 0.06 }, t);
   });
-  // land on Trump
+  const FI = "#role" + ROLES.length;
+  // land on E-Scooter-Fahrer
   tl.set(".role", { opacity: 0 }, LAND);
-  tl.set("#role7", { opacity: 1 }, LAND);
+  tl.set(FI, { opacity: 1 }, LAND);
   tl.fromTo(
-    "#role7",
+    FI,
     { scale: 1.4 },
     { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false },
     LAND,
   );
   ACC.forEach((a) => tl.set(`#ben0 .acc-${a}`, { opacity: 0 }, LAND));
-  tl.set("#ben0 .acc-suit", { opacity: 1 }, LAND);
-  tl.set("#ben0 .acc-hood", { opacity: 0 }, LAND);
-  tl.set("#ben0 .h-base", { opacity: 0 }, LAND);
-  tl.set("#ben0 .h-trump", { opacity: 1 }, LAND);
-  tl.set("#ben0", { "--suit": "#1f2a48", "--pants": "#1a2340" }, LAND);
+  tl.set("#ben0 .acc-pods", { opacity: 1 }, LAND);
+  tl.set("#ben0", { "--suit": "#ff6b35", "--pants": "#34518c" }, LAND);
+  gsap.set("#ben0 .armR", { svgOrigin: "202 252" });
+  tl.set("#ben0 .armR", { rotation: -55 }, LAND);
+  tl.set("#scoot0", { opacity: 1 }, LAND);
+  tl.fromTo(
+    "#scoot0",
+    { x: -900 },
+    { x: 0, duration: 0.35, ease: "power3.out", immediateRender: false },
+    LAND,
+  );
   tl.set("#s0-sky2", { opacity: 1 }, LAND);
   tl.set("#flash0", { opacity: 0.85 }, LAND);
   tl.to("#flash0", { opacity: 0, duration: 0.35 }, LAND + 0.01);
@@ -339,7 +370,7 @@
     { scale: 1, y: 0, duration: 0.45, ease: "back.out(3)" },
     LAND,
   );
-  face("#ben0", LAND, "smug", "pout");
+  face("#ben0", LAND, "smug", "grin");
   tl.fromTo(".reel-ring", { scale: 1.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, LAND);
   $$(".drop").forEach((d, i) => {
     tl.fromTo(
@@ -350,435 +381,344 @@
     );
   });
 
-  // ===== S1 06:00 =====
-  const s1 = T(2.55);
-  face("#ben1", s1, "closed", "flat");
-  tl.fromTo("#zzz", { y: 0, opacity: 1 }, { y: -80, duration: 1.2, ease: "sine.inOut" }, s1);
-  tl.to("#s1-sun", { top: 40, duration: 5.5, ease: "none" }, s1);
-  stk("#s1-k1", T(2.7));
-  shake("#s1 .clock", T(2.7), 8, 10);
-  face("#ben1", T(4.12), "wide", "open");
-  tl.set("#zzz", { opacity: 0 }, T(4.12));
+  // ===== S1 07:00 river =====
+  const s1 = T(3.2);
+  face("#ben1", s1, "open", "smile");
+  tl.to("#s1-sun", { top: 250, duration: 4, ease: "none" }, s1);
+  gsap.set(["#sw1", "#sw2", "#sw3"], { y: 260 });
+  stk("#s1-k1", T(4.26));
+  // looks left, right
+  tl.to("#ben1", { scaleX: -1, duration: 0.01 }, T(4.9));
+  tl.to("#ben1", { scaleX: 1, duration: 0.01 }, T(5.5));
+  tl.set("#pin1", { opacity: 1 }, T(5.177));
   tl.fromTo(
-    "#phone",
-    { scale: 0.4, y: 500, rotation: -10 },
-    { scale: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(1.8)", immediateRender: false },
-    T(4.15),
+    "#pin1",
+    { y: -300 },
+    { y: 0, duration: 0.4, ease: "bounce.out", immediateRender: false },
+    T(5.177),
   );
-  const pcs = $$("#post .pc");
-  const pa = T(5.97),
-    pb = T(7.0);
-  pcs.forEach((p, i) => tl.set(p, { opacity: 1 }, pa + ((pb - pa) * i) / pcs.length));
-  face("#ben1", T(5.97), "closed", "grin");
-  tl.set("#likes", { textContent: "♥ 1 Like" }, T(8.29));
-  tl.fromTo(
-    "#likes",
-    { scale: 1.6 },
-    { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false },
-    T(8.29),
-  );
-  pop("#likeNote", T(8.35));
-  stk("#s1-k2", T(8.29), "#s1-k1");
-  face("#ben1", T(8.29), "smug", "smile");
-
-  // ===== S2 07:00 tan =====
-  const s2 = T(9.3);
-  face("#ben2", s2, "open", "smile");
-  pop("#tan1", T(9.4));
-  pop("#tan2", T(9.55));
-  const spray = (t, n0, n1, fromXs, to) => {
-    const puffs = $$(".puff").slice(n0, n1);
-    puffs.forEach((p, i) => {
-      const fx = fromXs[i % fromXs.length];
-      tl.fromTo(
-        p,
-        { x: fx[0], y: fx[1], opacity: 0.9, scale: 0.4 },
-        {
-          x: to[0] - 60 + rnd() * 200,
-          y: to[1] - 80 + rnd() * 260,
-          scale: 1.8,
-          opacity: 0,
-          duration: 0.7 + rnd() * 0.3,
-          ease: "power2.out",
-        },
-        t + rnd() * 0.25,
-      );
-    });
-  };
-  spray(
-    T(10.43),
-    0,
-    30,
-    [
-      [230, 900],
-      [850, 860],
-    ],
-    [470, 1150],
-  );
-  tl.to("#ben2", { "--skin": "#f3a35a", duration: 0.6 }, T(10.6));
-  tl.to("#scaleMark", { left: "55%", duration: 0.6, ease: "power2.out" }, T(10.6));
-  stk("#s2-k1", T(10.43));
-  face("#ben2", T(10.43), "closed", "smile");
-  pop("#tan3", T(12.16));
-  pop("#tan4", T(12.25));
-  spray(
-    T(12.3),
-    30,
-    70,
-    [
-      [230, 900],
-      [850, 860],
-      [200, 560],
-      [900, 520],
-    ],
-    [470, 1150],
-  );
-  tl.to("#ben2", { "--skin": "#ef7d16", duration: 0.5 }, T(12.4));
-  tl.to("#scaleMark", { left: "112%", duration: 0.5, ease: "back.out(2)" }, T(12.4));
-  stk("#s2-k2", T(12.16), "#s2-k1");
-  face("#ben2", T(12.4), "wide", "pout");
-  punch("#s2 .cam", T(12.4), 1.09);
-
-  // ===== S3 08:00 storm =====
-  const s3 = T(14.1),
-    e3 = T(20.5);
-  face("#ben3", s3, "smug", "flat");
-  tl.fromTo("#rainL", { x: 0, y: 0 }, { x: -260, y: 980, duration: e3 - s3, ease: "none" }, s3);
-  gsap.set("#ben3 .tie", { svgOrigin: "150 244" });
-  tl.set("#ben3 .tie", { rotation: -70 }, s3);
-  for (let t = s3, i = 0; t < e3; t += 0.18, i++) {
-    tl.to("#ben3 .tie", { rotation: i % 2 ? -64 : -86, duration: 0.18, ease: "sine.inOut" }, t);
-    tl.to("#tree3", { rotation: i % 2 ? 12 : 20, duration: 0.18, ease: "sine.inOut" }, t);
-  }
-  $$(".gust").forEach((g, i) =>
+  tl.to("#pin1", { y: 330, opacity: 0, duration: 0.35, ease: "power2.in" }, T(7.4));
+  tl.to("#sw1", { y: 0, duration: 0.5, ease: "back.out(2)" }, T(7.52));
+  punch("#s1 .cam", T(7.52), 1.07);
+  face("#ben1", T(7.52), "wide", "open");
+  $$(".bub").forEach((b, i) =>
     tl.fromTo(
-      g,
-      { x: 0 },
-      { x: 1800, duration: 0.6, ease: "none", repeat: 8, repeatDelay: 0.05 * (i % 5) },
-      s3 + i * 0.12,
+      b,
+      { y: 0, opacity: 0.9 },
+      { y: -160 - rnd() * 120, opacity: 0, duration: 0.8 + rnd() * 0.4, ease: "sine.out" },
+      T(7.52) + (i % 8) * 0.12 + (i >= 8 ? 0.7 : 0),
     ),
   );
-  $$(".leaf").forEach((l, i) =>
-    tl.fromTo(
-      l,
-      { x: 0, y: 0, rotation: 0 },
-      { x: 1300, y: -200 + rnd() * 300, rotation: 720, duration: 1.1 + rnd() * 0.6, ease: "none" },
-      s3 + i * 0.22,
-    ),
-  );
+  tl.set("#fish", { opacity: 1 }, T(7.9));
   tl.fromTo(
-    "#umb",
-    { x: 0, y: 0, rotation: 0 },
-    { x: 1500, y: -300, rotation: 540, duration: 1.3, ease: "none" },
-    s3 + 0.2,
+    "#fish",
+    { x: 0, y: 0, rotation: 30 },
+    { x: -300, rotation: -30, duration: 0.8, ease: "none", immediateRender: false },
+    T(7.9),
   );
-  tl.fromTo(
-    "#sign",
-    { x: 0, y: 0, rotation: 0 },
-    { x: 1600, y: 200, rotation: -380, duration: 1.4, ease: "none" },
-    s3 + 1.5,
-  );
-  stk("#s3-k1", T(14.18));
-  shake("#s3 .cam", T(15.8), 6, 10);
-  tl.set("#cam3", { transformOrigin: "620px 1227px" }, T(16.7));
-  tl.to("#cam3", { scale: 1.8, duration: 0.45, ease: "power3.inOut" }, T(16.77));
-  face("#ben3", T(16.77), "smug", "pout");
-  gsap.set("#ruler", { left: 560, top: 960 });
-  tl.fromTo(
-    "#ruler",
-    { opacity: 1, scale: 0 },
-    { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    T(18.3),
-  );
-  stk("#s3-k2", T(18.02), "#s3-k1");
+  tl.to("#fish", { y: -260, duration: 0.4, ease: "power2.out" }, T(7.9));
+  tl.to("#fish", { y: 40, duration: 0.4, ease: "power2.in" }, T(7.9) + 0.4);
+  tl.set("#fish", { opacity: 0 }, T(7.9) + 0.8);
+  tl.to("#sw2", { y: 0, duration: 0.45, ease: "back.out(2)" }, T(8.16));
+  tl.to("#sw3", { y: 0, duration: 0.45, ease: "back.out(2)" }, T(8.16) + 0.15);
+  stk("#s1-k2", T(8.16), "#s1-k1");
+  face("#ben1", T(8.16), "smug", "flat");
 
-  // ===== S4 09:00 tariff =====
-  const s4 = T(20.5);
-  face("#ben4", s4, "open", "smile");
-  pop("#tag", T(20.6), { rot: -4 });
-  pop("#roll", T(20.7));
-  tl.fromTo(
-    "#flagpick",
-    { y: -300, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" },
-    T(22.37),
+  // ===== S2 07:05 sidewalk =====
+  face("#ben2", T(9.22), "open", "smile");
+  stk("#s2-k1", T(9.4));
+  gsap.set("#ben2", { x: -520 });
+  gsap.set("#pram", { x: 600 });
+  tl.to("#sc2", { x: 230, duration: 0.3, ease: "power3.out" }, T(12.32));
+  tl.to(
+    "#sc2",
+    { rotation: -14, transformOrigin: "86px 388px", duration: 0.35, ease: "bounce.out" },
+    T(12.32) + 0.25,
   );
-  stk("#s4-k1", T(23.0));
-  tl.fromTo(
-    "#zoll",
-    { scale: 2.6, opacity: 0 },
-    { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" },
-    T(24.95),
-  );
-  shake("#s4 .cam", T(24.95) + 0.18, 6, 16);
-  tl.to("#price1", { opacity: 0.25, duration: 0.1 }, T(25.12));
-  tl.fromTo(
-    "#price2",
-    { opacity: 0, y: 40 },
-    { opacity: 1, y: 0, duration: 0.25, ease: "back.out(3)" },
-    T(25.4),
-  );
-  tl.to("#price1", { opacity: 0, duration: 0.1 }, T(25.4));
-  face("#ben4", T(25.12), "wide", "open");
-  $$(".coin").forEach((c, i) => {
-    tl.set(c, { opacity: 1 }, T(27.11) + i * 0.06);
+  punch("#s2 .cam", T(12.5), 1.05);
+  $$(".dust").forEach((d, i) =>
     tl.fromTo(
-      c,
-      { x: 0, y: 0 },
+      d,
+      { x: 0, y: 0, scale: 0.4, opacity: 0.9 },
       {
-        x: -480 + i * 20,
-        y: -820 + (i % 3) * 30,
+        x: -200 + rnd() * 400,
+        y: -40 - rnd() * 120,
+        scale: 1.6,
         opacity: 0,
         duration: 0.6,
-        ease: "power1.out",
-        immediateRender: false,
+        ease: "power2.out",
       },
-      T(27.11) + i * 0.06,
-    );
-  });
-  tl.set("#receipt", { opacity: 1 }, T(27.4));
-  tl.fromTo(
-    "#receipt",
-    { y: 300, scale: 0.6 },
-    { y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false },
-    T(27.4),
+      T(12.32) + 0.25 + i * 0.01,
+    ),
   );
-  stk("#s4-k2", T(28.26), "#s4-k1");
-  face("#ben4", T(28.26), "wide", "pout");
-  punch("#s4 .cam", T(28.26), 1.08);
+  tl.to("#pram", { x: 120, duration: 0.7, ease: "power2.out" }, T(13.69));
+  tl.to("#pram", { rotation: -6, duration: 0.08, yoyo: true, repeat: 3 }, T(13.69) + 0.7);
+  pop("#ex2", T(14.45));
+  stk("#s2-k2", T(15.3), "#s2-k1");
+  tl.to("#ben2", { x: 0, duration: 0.45, ease: "power3.out" }, T(15.3));
+  face("#ben2", T(15.3), "smug", "grin");
+  tl.fromTo(
+    "#stamp2",
+    { scale: 2.6, opacity: 0, rotation: -8 },
+    { scale: 1, opacity: 1, rotation: -8, duration: 0.18, ease: "power4.in" },
+    T(16.24),
+  );
+  shake("#s2 .cam", T(16.24) + 0.18, 6, 14);
 
-  // ===== S5 11:00 golf =====
-  const s5 = T(29.15);
-  face("#ben5", s5, "smug", "smile");
-  tl.to("#gflag", { scaleX: 0.85, duration: 0.5, yoyo: true, repeat: 13, ease: "sine.inOut" }, s5);
-  stk("#s5-k1", T(29.25));
-  tl.to("#strike", { scaleX: 1, duration: 0.25, ease: "power2.out" }, T(31.97));
-  // GOLF sticker replaces "Arbeit"
-  $("#s5").insertAdjacentHTML("beforeend", '<div class="stk y" id="s5-k3">Golf</div>');
-  gsap.set("#s5-k3", { xPercent: -50, left: 540, scale: 0 });
-  stk("#s5-k3", T(32.46), "#s5-k1");
+  // ===== S3 helmet =====
+  const s3 = T(17.29);
+  face("#ben3", s3, "open", "flat");
+  pop("#helm", T(17.33));
+  pop("#q3", T(17.45));
+  stk("#s3-k1", T(18.0));
+  face("#ben3", T(19.05), "smug", "grin");
+  tl.set("#ben3 .acc-glasses", { opacity: 1 }, T(19.05));
+  hide("#q3", T(19.3));
+  tl.to(
+    "#helm",
+    { x: 500, y: 40, scale: 0.36, rotation: 360, duration: 0.6, ease: "power2.inOut" },
+    T(19.4),
+  );
+  tl.to("#sign3", { rotation: 8, duration: 0.1, yoyo: true, repeat: 3 }, T(19.4) + 0.6);
+  stk("#s3-k2", T(20.1), "#s3-k1");
+
+  // ===== S4 07:10 riding, two on one =====
+  const s4 = T(20.95),
+    e4 = T(29.7);
+  tl.fromTo("#bld4", { x: 0 }, { x: -1080, duration: e4 - T(21.9), ease: "none" }, T(21.9));
+  tl.fromTo("#dash4", { x: 0 }, { x: -1620, duration: e4 - T(21.9), ease: "none" }, T(21.9));
+  bob("#ride4", T(21.9), e4);
+  face("#ben4", s4, "open", "smile");
+  gsap.set("#kumpel4", { y: -1700 });
+  tl.to("#kumpel4", { y: 0, duration: 0.35, ease: "power2.in" }, T(22.8));
+  tl.fromTo(
+    "#sc4",
+    { scaleY: 0.86, transformOrigin: "50% 100%" },
+    { scaleY: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false },
+    T(22.8) + 0.35,
+  );
+  face("#ben4", T(22.8) + 0.35, "wide", "open");
+  face("#kumpel4", T(22.8) + 0.35, "closed", "grin");
+  stk("#s4-k1", T(23.2));
+  face("#ben4", T(24.2), "smug", "smile");
+  pop("#bell4", T(25.107));
+  stk("#s4-k2", T(25.107), "#s4-k1");
+  tl.set("#crack4", { opacity: 1 }, T(25.98));
+  tl.to("#bell4", { y: 1300, rotation: 160, duration: 0.6, ease: "power2.in" }, T(26.2));
   // mid-video follow card
   tl.fromTo(
     "#midcta",
     { opacity: 1, scale: 0, rotation: -8 },
     { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" },
-    T(31.0),
+    T(25.6),
   );
-  tl.to("#midcta", { scale: 0, duration: 0.2, ease: "power2.in" }, T(33.3));
-  // swing + miss
-  tl.to("#club", { rotation: 45, duration: 0.12, ease: "power3.in" }, T(33.5));
-  tl.to("#club", { rotation: -10, duration: 0.3, ease: "power2.out" }, T(33.5) + 0.12);
-  tl.to("#gball", { x: 290, duration: 0.55, ease: "power2.out" }, T(33.6));
-  tl.to("#gball", { x: 360, y: -90, duration: 0.35, ease: "power2.out" }, T(33.6) + 0.55);
-  face("#ben5", T(34.5), "wide", "open");
-  // walk + kick
-  tl.to("#ben5", { x: 420, duration: 0.5, ease: "power2.inOut" }, T(35.1));
-  tl.to("#club", { x: 420, opacity: 0, duration: 0.3 }, T(35.1));
-  tl.to("#ben5", { y: -26, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, T(35.1));
+  tl.to("#midcta", { scale: 0, duration: 0.2, ease: "power2.in" }, T(28.15));
   tl.fromTo(
-    "#ben5",
-    { rotation: 0 },
-    {
-      rotation: -10,
-      duration: 0.1,
-      yoyo: true,
-      repeat: 1,
-      ease: "power2.out",
-      transformOrigin: "50% 100%",
-    },
-    T(35.9),
-  );
-  tl.to("#gball", { x: 312, y: -40, duration: 0.25, ease: "power2.in" }, T(36.0));
-  tl.to("#gball", { y: -20, scale: 0.4, opacity: 0, duration: 0.15 }, T(36.0) + 0.25);
-  face("#ben5", T(36.3), "closed", "grin");
-  pop("#score", T(36.86));
-  stk("#s5-k2", T(37.0), "#s5-k3");
-
-  // ===== S6 13:00 press =====
-  const s6 = T(38.0);
-  face("#ben6", s6, "open", "smile");
-  face("#rep6", s6, "open", "flat");
-  stk("#s6-k1", T(38.1));
-  [0.15, 0.55, 0.8, 1.3].forEach((d) => {
-    tl.set("#flash6", { opacity: 0.75 }, s6 + d);
-    tl.to("#flash6", { opacity: 0, duration: 0.18 }, s6 + d + 0.01);
-  });
-  face("#rep6", T(40.24), "open", "open");
-  tl.fromTo(
-    "#q6",
-    { scale: 0, transformOrigin: "60px 120%" },
-    { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    T(41.6),
-  );
-  face("#rep6", T(43.4), "open", "flat");
-  face("#ben6", T(43.66), "smug", "open");
-  gsap.set("#ben6 .armR", { svgOrigin: "202 252" });
-  tl.to("#ben6 .armR", { rotation: -120, duration: 0.2, ease: "back.out(2)" }, T(44.8));
-  tl.fromTo(
-    "#fake",
-    { scale: 2.8, opacity: 0 },
-    { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" },
-    T(45.05),
-  );
-  shake("#cam6", T(45.05) + 0.18, 8, 22);
-  face("#ben6", T(45.05), "smug", "pout");
-  face("#rep6", T(45.2), "wide", "open");
-
-  // ===== S7 15:00 Greenland -> Sylt =====
-  const s7 = T(46.2);
-  face("#ben7", s7, "smug", "smile");
-  stk("#s7-k1", T(46.3));
-  tl.fromTo("#cart", { x: 400 }, { x: 0, duration: 0.5, ease: "power2.out" }, T(46.4));
-  pop("#gtag", T(47.3), { rot: 6 });
-  tl.fromTo("#dk", { y: 500 }, { y: 0, duration: 0.4, ease: "back.out(2)" }, T(48.86));
-  tl.fromTo(
-    "#nein",
-    { scale: 0, transformOrigin: "40px 130%" },
-    { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    T(50.0),
-  );
-  tl.fromTo(
-    "#xx",
+    "#shout4",
     { opacity: 1, scale: 0 },
     { scale: 1, duration: 0.25, ease: "back.out(3)" },
-    T(50.1),
+    T(28.47),
   );
-  face("#ben7", T(50.2), "wide", "flat");
-  tl.to(["#gron", "#xx", "#gtag"], { x: -1100, duration: 0.45, ease: "power3.in" }, T(50.94));
-  tl.to("#dk", { y: 600, duration: 0.3, ease: "power2.in" }, T(50.94));
-  tl.fromTo("#sylt", { opacity: 1, x: 900 }, { x: 0, duration: 0.5, ease: "power3.out" }, T(51.4));
-  face("#ben7", T(52.2), "smug", "grin");
-  stk("#s7-k2", T(52.2), "#s7-k1");
-  tl.fromTo(
-    "#syltflag",
-    { opacity: 1, scale: 0, transformOrigin: "0% 100%" },
-    { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    T(53.0),
-  );
-  tl.fromTo(
-    "#gekauft",
-    { scale: 2.6, opacity: 0 },
-    { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" },
-    T(53.08),
-  );
-  shake("#s7 .cam", T(53.08) + 0.18, 6, 14);
-
-  // ===== S8 19:00 dinner =====
-  const s8 = T(54.0);
-  face("#ben8", s8, "closed", "smile");
-  stk("#s8-k1", T(54.1));
-  tl.to("#cloche", { y: -420, x: 120, rotation: 20, duration: 0.5, ease: "power2.out" }, T(55.74));
-  tl.fromTo("#food", { scale: 0.8 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, T(55.9));
-  face("#ben8", T(55.9), "wide", "grin");
-  $$(".star").forEach((s, i) =>
-    tl.fromTo(
-      s,
-      { scale: 0, rotation: -90 },
-      { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" },
-      T(57.2) + i * 0.12,
-    ),
-  );
-  tl.fromTo("#lautben", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T(58.6));
-
-  // ===== S9 23:00 decrees =====
-  const s9 = T(59.38);
-  face("#ben9", s9, "smug", "smile");
-  gsap.set("#pen", { top: 200 });
-  tl.fromTo(
-    "#counter",
-    { opacity: 1, scale: 0 },
-    { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    T(60.45),
-  );
-  const ca = T(61.0),
-    cb = T(62.64);
-  for (let n = 1; n <= 40; n++)
-    tl.set("#cnt", { textContent: String(n) }, ca + ((cb - ca) * n) / 40);
-  $$(".sheet").forEach((s, i) =>
-    tl.fromTo(
-      s,
-      { opacity: 0, y: -60 },
-      { opacity: 1, y: 0, duration: 0.12 },
-      ca + ((cb - ca) * i) / 12,
-    ),
-  );
-  tl.fromTo(
-    "#pen",
-    { x: 700, y: -1200 },
-    { x: -340, y: -60, duration: 0.4, ease: "power3.out" },
-    T(62.72),
-  );
-  stk("#s9-k1", T(62.72));
-  punch("#cam9", T(62.85), 1.08);
-  const sig = $("#sig");
-  const L = 2000;
-  gsap.set(sig, { strokeDasharray: L, strokeDashoffset: L });
-  const sa = T(62.72) + 0.4,
-    sb = T(64.9);
-  tl.to(sig, { strokeDashoffset: 0, duration: sb - sa, ease: "none" }, sa);
-  const zig = [-340, -300, -270, -230, -200, -160, -130, -90, -60, -20, 40];
-  zig.forEach((x, i) =>
+  shake("#s4 .cam", T(28.47), 8, 16);
+  face("#ben4", T(28.47), "wide", "open");
+  face("#kumpel4", T(28.47), "wide", "open");
+  $$(".bird").forEach((b, i) =>
     tl.to(
-      "#pen",
-      { x, y: i % 2 ? -140 : -20, duration: (sb - sa) / zig.length, ease: "none" },
-      sa + ((sb - sa) * i) / zig.length,
+      b,
+      { x: (i ? 1 : -1) * (300 + i * 80), y: -900, duration: 0.8, ease: "power2.in" },
+      T(28.5) + i * 0.05,
     ),
   );
-  face("#ben9", T(63.2), "closed", "grin");
 
-  // ===== S10 verdict =====
-  const s10 = T(65.12);
-  face("#ben10", s10, "smug", "flat");
-  tl.fromTo("#v1", { x: -1100 }, { x: 0, duration: 0.4, ease: "back.out(1.6)" }, T(65.2));
-  tl.fromTo("#v2", { x: 1100 }, { x: 0, duration: 0.4, ease: "back.out(1.6)" }, T(67.5));
-  face("#ben10", T(67.1), "closed", "grin");
-  gsap.set("#ben10 .armL", { svgOrigin: "98 252" });
-  gsap.set("#ben10 .armR", { svgOrigin: "202 252" });
-  tl.to("#ben10 .armL", { rotation: 55, duration: 0.25, ease: "back.out(2)" }, T(67.1));
-  tl.to("#ben10 .armR", { rotation: -55, duration: 0.25, ease: "back.out(2)" }, T(67.1));
-  tl.to("#ben10", { y: -20, duration: 0.15, yoyo: true, repeat: 5, ease: "sine.inOut" }, T(67.1));
+  // ===== S5 07:15 bakery =====
+  const s5 = T(29.7);
+  face("#ben5", s5, "open", "smile");
+  tl.fromTo("#ride5", { x: -800 }, { x: 0, duration: 0.8, ease: "power3.out" }, s5);
+  tl.set("#dist5", { opacity: 1 }, T(30.055));
+  tl.fromTo(
+    "#dist5",
+    { scale: 0 },
+    { scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false },
+    T(30.055),
+  );
+  tl.to("#mk5", { left: 754, duration: T(32.3) - T(30.865), ease: "power1.inOut" }, T(30.865));
+  stk("#s5-k1", T(30.865));
+  tl.to("#dist5", { scale: 0, duration: 0.15 }, T(32.3));
+  tl.fromTo(
+    "#phone5",
+    { scale: 0, y: 400 },
+    { scale: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" },
+    T(32.405),
+  );
+  const pa = T(33.245),
+    pb = T(34.0);
+  for (let n = 1; n <= 30; n++) {
+    const c = Math.round((890 * n) / 30);
+    tl.set(
+      "#price5",
+      { textContent: `${Math.floor(c / 100)},${String(c % 100).padStart(2, "0")} €` },
+      pa + ((pb - pa) * n) / 30,
+    );
+  }
+  punch("#s5 .cam", T(34.0), 1.08);
+  stk("#s5-k2", T(34.0), "#s5-k1");
+  face("#ben5", T(34.0), "wide", "pout");
+  tl.to("#tag5", { rotation: 6, duration: 0.12, yoyo: true, repeat: 3 }, T(34.1));
 
-  // ===== S11 teaser =====
-  const s11 = T(70.38);
-  face("#ben11", s11, "wide", "open");
+  // ===== S6 12:00 bridge =====
+  const s6 = T(34.9),
+    push = T(39.225),
+    e6 = T(41.8);
+  face("#ben6", s6, "open", "smile");
+  tl.to("#rider6", { x: 120, duration: push - s6, ease: "none" }, s6);
+  tl.set("#bat6", { opacity: 1 }, T(37.152));
+  tl.fromTo(
+    "#bat6",
+    { scale: 0 },
+    { scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false },
+    T(37.152),
+  );
+  const ba = T(37.4),
+    bb = T(38.4);
+  [100, 80, 55, 30, 12, 3].forEach((v, i) => {
+    const t = ba + ((bb - ba) * i) / 5;
+    tl.set("#battxt", { textContent: v + " %" }, t);
+    tl.set(
+      "#batfill",
+      { scaleX: Math.max(v, 4) / 100, background: v > 25 ? "#2ec27e" : "#ef3b4f" },
+      t,
+    );
+  });
+  tl.to("#bat6", { opacity: 0.35, duration: 0.15, yoyo: true, repeat: 5 }, bb + 0.1);
+  stk("#s6-k1", T(38.4));
+  face("#ben6", T(38.4), "wide", "pout");
+  // step off and push uphill
+  tl.to("#ben6", { x: -250, y: 56, rotation: 14, duration: 0.3, ease: "power2.out" }, push);
+  tl.set("#ben6 .armR", { rotation: -80 }, push);
+  gsap.set("#ben6 .armL", { svgOrigin: "98 252" });
+  tl.set("#ben6 .armL", { rotation: -70 }, push);
+  face("#ben6", push, "closed", "flat");
+  tl.to("#rider6", { x: 190, duration: e6 - push, ease: "none" }, push);
+  $$(".drip").forEach((d, i) =>
+    tl.fromTo(
+      d,
+      { y: 0, opacity: 1 },
+      { y: 140, opacity: 0, duration: 0.6, ease: "power1.in" },
+      push + 0.4 + i * 0.25,
+    ),
+  );
+  tl.to("#snail6", { x: 900, duration: e6 - T(40.3), ease: "none" }, T(40.3));
+  stk("#s6-k2", T(40.6), "#s6-k1");
+
+  // ===== S7 15:30 Ordnungsamt =====
+  const s7 = T(41.8);
+  face("#off7", s7, "smug", "flat");
+  face("#ben7", s7, "open", "smile");
+  gsap.set("#off7 .armR", { svgOrigin: "202 252" });
+  tl.to("#off7 .armR", { rotation: 30, duration: 0.3 }, T(43.3));
+  tl.set("#ticket7", { opacity: 1 }, T(43.305));
+  tl.fromTo(
+    "#ticket7",
+    { scaleY: 0 },
+    { scaleY: 1, duration: 1.2, ease: "steps(8)", immediateRender: false },
+    T(43.305),
+  );
+  stk("#s7-k1", T(44.8));
+  face("#ben7", T(44.8), "wide", "pout");
+  punch("#s7 .cam", T(44.8), 1.06);
+  tl.set("#ben7 .acc-glasses", { opacity: 1 }, T(47.405));
+  face("#ben7", T(47.405), "smug", "grin");
+  pop("#flow7", T(47.6), { rot: -4 });
+  face("#off7", T(47.9), "wide", "open");
+  stk("#s7-k2", T(48.2), "#s7-k1");
+
+  // ===== S8 02:00 three on one =====
+  const s8 = T(48.9),
+    e8 = T(53.6);
+  tl.fromTo("#bld8", { x: 0 }, { x: -1080, duration: e8 - s8, ease: "none" }, s8);
+  tl.fromTo("#dash8", { x: 0 }, { x: -2160, duration: e8 - s8, ease: "none" }, s8);
+  bob("#ride8", s8, e8);
+  face("#ben8", s8, "smug", "smile");
+  face("#kumpel8", s8, "closed", "grin");
+  gsap.set("#third8", { y: -1700 });
+  tl.to("#third8", { y: 0, duration: 0.35, ease: "power2.in" }, T(51.5));
+  tl.to("#sc8", { scaleY: 0.8, transformOrigin: "50% 100%", duration: 0.12 }, T(51.5) + 0.35);
+  tl.to("#sc8", { scaleY: 0.9, duration: 0.3, ease: "back.out(3)" }, T(51.5) + 0.47);
+  face("#ben8", T(51.5) + 0.35, "wide", "open");
+  face("#third8", T(51.5) + 0.35, "closed", "grin");
+  stk("#s8-k1", T(51.6));
+  $$(".spark").forEach((sp, i) =>
+    tl.fromTo(
+      sp,
+      { x: 0, y: 0, opacity: 1 },
+      {
+        x: -250 - rnd() * 250,
+        y: -40 - rnd() * 160,
+        opacity: 0,
+        duration: 0.5,
+        ease: "power2.out",
+      },
+      T(51.5) + 0.4 + (i % 9) * 0.15,
+    ),
+  );
+  stk("#s8-k2", T(52.455), "#s8-k1");
+  tl.to("#strike8", { scaleX: 1, duration: 0.25, ease: "power2.out" }, T(52.455) + 0.35);
+
+  // ===== S9 verdict =====
+  const s9 = T(53.6);
+  face("#ben9", s9, "smug", "smile");
+  tl.fromTo("#v1", { x: -1100 }, { x: 0, duration: 0.4, ease: "back.out(1.6)" }, T(53.7));
+  tl.fromTo("#v2", { x: 1100 }, { x: 0, duration: 0.4, ease: "back.out(1.6)" }, T(55.645));
+  face("#ben9", T(55.645), "wide", "flat");
+  face("#ben9", T(56.965), "closed", "grin");
+  gsap.set("#ben9 .armL", { svgOrigin: "98 252" });
+  gsap.set("#ben9 .armR", { svgOrigin: "202 252" });
+  tl.to("#ben9 .armL", { rotation: 55, duration: 0.25, ease: "back.out(2)" }, T(56.965));
+  tl.to("#ben9 .armR", { rotation: -55, duration: 0.25, ease: "back.out(2)" }, T(56.965));
+  tl.to("#ben9", { y: -20, duration: 0.15, yoyo: true, repeat: 5, ease: "sine.inOut" }, T(56.965));
+
+  // ===== S10 teaser =====
+  const s10 = T(59.2),
+    gym = T(61.072);
+  face("#ben10t", s10, "wide", "open");
   tl.fromTo(
     "#reel2",
     { x: reelX(2) },
-    { x: reelX(20), duration: T(72.05) - s11, ease: "power3.out" },
-    s11,
+    { x: reelX(20), duration: gym - s10, ease: "power3.out" },
+    s10,
   );
   tl.fromTo(
     "#mystery",
     { scale: 0, rotation: -15 },
     { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" },
-    T(72.05),
+    gym,
   );
   tl.to(
     "#mystery",
     { scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" },
-    T(72.05) + 0.4,
+    gym + 0.4,
   );
 
-  // ===== S12 follow =====
-  const s12 = T(73.62);
+  // ===== S11 follow =====
+  const s11 = T(62.5);
   tl.fromTo(
-    "#s12 .follow",
+    "#s11 .follow",
     { scale: 0.6, opacity: 0 },
     { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" },
-    s12,
+    s11,
   );
   tl.fromTo(
     "#hand",
     { x: 300, y: 500 },
     { x: -136, y: -240, duration: 0.5, ease: "power3.out" },
-    s12 + 0.3,
+    s11 + 0.3,
   );
-  tl.to("#hand", { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, s12 + 0.85);
+  tl.to("#hand", { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, s11 + 0.85);
   tl.fromTo(
     "#check",
     { opacity: 1, scale: 0 },
     { scale: 1, duration: 0.3, ease: "back.out(3)" },
-    s12 + 0.95,
+    s11 + 0.95,
   );
   $$(".heart").forEach((h, i) =>
     tl.fromTo(
@@ -791,10 +731,10 @@
         duration: 2.0 + rnd(),
         ease: "sine.out",
       },
-      s12 + 1.0 + i * 0.08,
+      s11 + 1.0 + i * 0.08,
     ),
   );
-  tl.to("#hand", { x: 300, y: 600, duration: 0.4, ease: "power2.in" }, s12 + 1.6);
+  tl.to("#hand", { x: 300, y: 600, duration: 0.4, ease: "power2.in" }, s11 + 1.6);
 
   tl.set({}, {}, END);
   window.__benTimeline = tl;
